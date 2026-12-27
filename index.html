@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="Retail analytics portfolio" name="description"/>
+    <title>Overview | Retail Intelligence</title>
+    <link href="assets/styles.css" rel="stylesheet"/>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">R</div>
+            <div>
+                <strong>Retail Intelligence</strong>
+                <small>POWER BI PORTFOLIO</small>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-label">PROJECT</div>
+
+            <a class="active" href="index.html">
+                <span class="ico">⌂</span>
+                Overview
+            </a>
+
+            <a class="" href="problem.html">
+                <span class="ico">◈</span>
+                Business problem
+            </a>
+
+            <a class="" href="report.html">
+                <span class="ico">▤</span>
+                Full report PDF
+            </a>
+
+            <a class="" href="architecture.html">
+                <span class="ico">⌘</span>
+                Data architecture
+            </a>
+
+            <a class="" href="analytics.html">
+                <span class="ico">⌁</span>
+                Analytics inventory
+            </a>
+
+            <a class="" href="technical.html">
+                <span class="ico">⌗</span>
+                DAX library
+            </a>
+
+            <div class="nav-label">
+                REPORT WALKTHROUGHS · 9 PAGES
+            </div>
+
+            <a class="page-link" href="executive-overview.html">
+                ↳ Executive Overview
+            </a>
+
+            <a class="page-link" href="product-analytics.html">
+                ↳ Product Analytics
+            </a>
+
+            <a class="page-link" href="store-performance.html">
+                ↳ Store Performance
+            </a>
+
+            <a class="page-link" href="supplier-performance.html">
+                ↳ Supplier Performance
+            </a>
+
+            <a class="page-link" href="profitability-analytics.html">
+                ↳ Profitability Analytics
+            </a>
+
+            <a class="page-link" href="returns-analysis.html">
+                ↳ Returns Analysis
+            </a>
+
+            <a class="page-link" href="inventory-analytics.html">
+                ↳ Inventory Analytics
+            </a>
+
+            <a class="page-link" href="statistical-analysis.html">
+                ↳ Statistical Analysis
+            </a>
+
+            <a class="page-link" href="sales-forecasting.html">
+                ↳ Sales Forecasting
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <section class="hero">
+            <div class="eyebrow">
+                BUSINESS INTELLIGENCE CASE STUDY
+            </div>
+
+            <h1>
+                From retail data
+                <br/>
+                to sharper decisions.
+            </h1>
+
+            <p>
+                A Power BI analytics project exploring sales performance,
+                product contribution, store and supplier results, returns,
+                profitability, inventory health, statistical patterns and
+                sales trends.
+            </p>
+
+            <div class="hero-meta">
+                <a class="btn" href="executive-overview.html">
+                    Explore report walkthroughs ↗
+                </a>
+
+                <a class="btn secondary"
+                   download=""
+                   href="assets/Retail_Power_BI_Report.pdf">
+                    Download original PDF ↓
+                </a>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div class="stat">
+                <b>6</b>
+                <span>MODEL TABLES</span>
+            </div>
+
+            <div class="stat">
+                <b>9</b>
+                <span>REPORT PAGES</span>
+            </div>
+
+            <div class="stat">
+                <b>71</b>
+                <span>REPORT VISUALS</span>
+            </div>
+
+            <div class="stat">
+                <b>73</b>
+                <span>DEFINED DAX MEASURES</span>
+            </div>
+        </div>
+
+        <h2 class="section-title">
+            Raw data and source
+        </h2>
+
+        <p class="lead">
+            The project uses the Retail Transactions and Stocks Data
+            dataset, sourced from Mendeley Data. It contains retail
+            transaction-level sales and inventory information, covering
+            multiple stores and a hierarchical product catalogue.
+        </p>
+
+        <div class="two-col">
+            <div class="panel">
+                <h3>Original dataset</h3>
+
+                <p>
+                    <strong>Dataset:</strong>
+                    Retail Transactions and Stocks Data
+                </p>
+
+                <p>
+                    <strong>Contributor:</strong>
+                    Jimmy Smith
+                </p>
+
+                <p>
+                    <strong>Publisher:</strong>
+                    Mendeley Data
+                </p>
+
+                <p>
+                    <strong>Version:</strong>
+                    1
+                </p>
+
+                <p>
+                    <strong>Licence:</strong>
+                    Creative Commons Attribution 4.0 International
+                </p>
+
+                <p>
+                    <a href="https://data.mendeley.com/datasets/27x8mjm8k4/1"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View original dataset and download files ↗
+                    </a>
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Dataset composition</h3>
+
+                <p>
+                    <strong>40</strong> retail storefronts
+                </p>
+
+                <p>
+                    <strong>2,326</strong> stock keeping units (SKUs)
+                </p>
+
+                <p>
+                    <strong>3</strong> product divisions
+                </p>
+
+                <p>
+                    <strong>4-level</strong> product hierarchy
+                </p>
+
+                <p>
+                    Division → Category → Subcategory → Segment
+                </p>
+
+                <p>
+                    The dataset includes separate sales transaction
+                    and inventory files.
+                </p>
+            </div>
+        </div>
+
+        <h3>Raw sales data structure</h3>
+
+        <p class="lead">
+            The sales source file,
+            <strong>retail_sales_ml_apl.csv</strong>, contains
+            125,751 records and 17 columns. Each record represents
+            a sales transaction line with information about the
+            transaction, product, store, sales channel and financial
+            values.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Description</th>
+                        <th>Data category</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Transaction Date</td>
+                        <td>Date on which the sale was recorded.</td>
+                        <td>Date</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sales Type</td>
+                        <td>Classification of the sales record.</td>
+                        <td>Transaction</td>
+                    </tr>
+
+                    <tr>
+                        <td>Is Return</td>
+                        <td>Indicates whether the record represents a return.</td>
+                        <td>Return indicator</td>
+                    </tr>
+
+                    <tr>
+                        <td>Reason of Return</td>
+                        <td>Recorded reason associated with a return.</td>
+                        <td>Return information</td>
+                    </tr>
+
+                    <tr>
+                        <td>Supplier</td>
+                        <td>Supplier associated with the product.</td>
+                        <td>Business entity</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product No</td>
+                        <td>Unique product identifier.</td>
+                        <td>Product key</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Description</td>
+                        <td>Source description of the product.</td>
+                        <td>Product attribute</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Division</td>
+                        <td>Highest level of the product hierarchy.</td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Category</td>
+                        <td>Category within the product division.</td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Subcategory</td>
+                        <td>Subcategory within the product category.</td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Segment</td>
+                        <td>Lowest level of the product hierarchy.</td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Store</td>
+                        <td>Store associated with the transaction.</td>
+                        <td>Business entity</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sales Channel</td>
+                        <td>Channel through which the sale was recorded.</td>
+                        <td>Sales attribute</td>
+                    </tr>
+
+                    <tr>
+                        <td>Qty Sold</td>
+                        <td>Quantity recorded for the sales line.</td>
+                        <td>Numeric measure</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sales Amount</td>
+                        <td>Sales value recorded for the sales line.</td>
+                        <td>Financial measure</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cogs</td>
+                        <td>Cost of goods sold associated with the record.</td>
+                        <td>Financial measure</td>
+                    </tr>
+
+                    <tr>
+                        <td>Number of Transactions</td>
+                        <td>Transaction count value supplied in the source data.</td>
+                        <td>Numeric measure</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Raw inventory data structure</h3>
+
+        <p class="lead">
+            The inventory source file,
+            <strong>retail_inventory_ml_apl.csv</strong>, contains
+            284,755 records and 18 columns. It records stock information
+            over date intervals, linking products to suppliers, stores
+            and sales channels. It also contains stock quantities,
+            total stock valuations and per-unit prices.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Description</th>
+                        <th>Data category</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Start Date</td>
+                        <td>
+                            Starting date of the inventory record's
+                            effective period.
+                        </td>
+                        <td>Date</td>
+                    </tr>
+
+                    <tr>
+                        <td>End Date</td>
+                        <td>
+                            Ending date of the inventory record's
+                            effective period. In this project,
+                            31 December 9999 is used to identify
+                            current or open-ended inventory records.
+                        </td>
+                        <td>Date</td>
+                    </tr>
+
+                    <tr>
+                        <td>Stock Status</td>
+                        <td>
+                            Stock status or pricing classification
+                            associated with the inventory record,
+                            such as Full Price.
+                        </td>
+                        <td>Stock classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Supplier</td>
+                        <td>
+                            Supplier associated with the stocked product.
+                            Used to analyse inventory across suppliers.
+                        </td>
+                        <td>Business entity</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product No</td>
+                        <td>
+                            Product identifier linking the inventory
+                            record to the relevant product.
+                        </td>
+                        <td>Product key</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Description</td>
+                        <td>
+                            Descriptive product information supplied
+                            in the original inventory data.
+                        </td>
+                        <td>Product attribute</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Division</td>
+                        <td>
+                            Highest level of the product hierarchy,
+                            used to group inventory into broad
+                            product divisions.
+                        </td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Category</td>
+                        <td>
+                            Product category within the corresponding
+                            product division.
+                        </td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Subcategory</td>
+                        <td>
+                            More detailed product grouping within
+                            the product category.
+                        </td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Segment</td>
+                        <td>
+                            Lowest level of the product hierarchy,
+                            providing a more specific product grouping.
+                        </td>
+                        <td>Product classification</td>
+                    </tr>
+
+                    <tr>
+                        <td>Store</td>
+                        <td>
+                            Store identifier associated with the
+                            inventory record. Used to analyse stock
+                            by retail location.
+                        </td>
+                        <td>Business entity</td>
+                    </tr>
+
+                    <tr>
+                        <td>Store Type</td>
+                        <td>
+                            Classification of the store, for example
+                            Retail Storefront.
+                        </td>
+                        <td>Store attribute</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sales Channel</td>
+                        <td>
+                            Sales channel associated with the
+                            inventory record.
+                        </td>
+                        <td>Sales attribute</td>
+                    </tr>
+
+                    <tr>
+                        <td>Qty on hand</td>
+                        <td>
+                            Quantity of stock recorded as available
+                            on hand for the inventory record.
+                        </td>
+                        <td>Numeric measure</td>
+                    </tr>
+
+                    <tr>
+                        <td>Stocks Selling Amount</td>
+                        <td>
+                            Total selling value of the stock represented
+                            by the inventory record. This is a stock
+                            valuation, not sales revenue generated
+                            by a transaction.
+                        </td>
+                        <td>Financial measure</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cost of Stocks</td>
+                        <td>
+                            Total cost value of the stock represented
+                            by the inventory record.
+                        </td>
+                        <td>Financial measure</td>
+                    </tr>
+
+                    <tr>
+                        <td>Stock Unit Selling Price</td>
+                        <td>
+                            Selling price associated with one unit
+                            of the stocked product.
+                        </td>
+                        <td>Unit price</td>
+                    </tr>
+
+                    <tr>
+                        <td>Stock Unit Cost Price</td>
+                        <td>
+                            Cost price associated with one unit
+                            of the stocked product.
+                        </td>
+                        <td>Unit cost</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h3>Understanding the inventory values</h3>
+
+            <p>
+                The inventory file contains both total stock values
+                and per-unit prices. These fields serve different
+                analytical purposes.
+            </p>
+
+            <p>
+                <strong>Stocks Selling Amount</strong> represents
+                the selling value of the stock quantity, whereas
+                <strong>Stock Unit Selling Price</strong> represents
+                the selling price of one unit.
+            </p>
+
+            <p>
+                Similarly, <strong>Cost of Stocks</strong> represents
+                the total cost value of the stock, while
+                <strong>Stock Unit Cost Price</strong> represents
+                the cost associated with one unit.
+            </p>
+
+            <p>
+                This distinction allows the report to analyse
+                inventory quantity, stock selling value, stock cost
+                value and the difference between the two valuations.
+            </p>
+        </div>
+
+        <p>
+            <a href="https://data.mendeley.com/datasets/27x8mjm8k4/1"
+               target="_blank"
+               rel="noopener noreferrer">
+                View and download the original sales and inventory datasets ↗
+            </a>
+        </p>
+
+        <h2 class="section-title">
+            One analytical model, nine report perspectives
+        </h2>
+
+        <p class="lead">
+            Sales and inventory are modelled as separate fact tables
+            connected to shared product, store, supplier and date
+            dimensions. The report separates commercial performance
+            from stock operations while allowing common dimensions
+            to filter both processes.
+        </p>
+
+        <div class="two-col">
+            <div class="panel">
+                <h3>Commercial performance</h3>
+                <p>
+                    Net sales, COGS, gross profit, gross margin,
+                    trends, product contribution and store/supplier
+                    comparisons.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Operational performance</h3>
+                <p>
+                    Return volume and value, current stock quantities
+                    and valuations, negative stock and zero-stock records.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Product prioritisation</h3>
+                <p>
+                    Product rankings, cumulative sales contribution
+                    and ABC classification for product portfolio analysis.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Statistical analysis</h3>
+                <p>
+                    Distribution, mean, median, standard deviation,
+                    variance, quartiles, 90th percentile and
+                    extreme-value checks.
+                </p>
+            </div>
+        </div>
+
+        <h2 class="section-title">
+            Explore all nine report pages
+        </h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Page</th>
+                        <th>Visuals</th>
+                        <th>Walkthrough</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Executive Overview</td>
+                        <td>12</td>
+                        <td>
+                            <a href="executive-overview.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Product Analytics</td>
+                        <td>6</td>
+                        <td>
+                            <a href="product-analytics.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Store Performance</td>
+                        <td>6</td>
+                        <td>
+                            <a href="store-performance.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Supplier Performance</td>
+                        <td>6</td>
+                        <td>
+                            <a href="supplier-performance.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Profitability Analytics</td>
+                        <td>7</td>
+                        <td>
+                            <a href="profitability-analytics.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Returns Analysis</td>
+                        <td>8</td>
+                        <td>
+                            <a href="returns-analysis.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Inventory Analytics</td>
+                        <td>10</td>
+                        <td>
+                            <a href="inventory-analytics.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Statistical Analysis</td>
+                        <td>10</td>
+                        <td>
+                            <a href="statistical-analysis.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Sales Forecasting</td>
+                        <td>6</td>
+                        <td>
+                            <a href="sales-forecasting.html">
+                                View visuals, DAX and build steps ↗
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</body>
+</html>

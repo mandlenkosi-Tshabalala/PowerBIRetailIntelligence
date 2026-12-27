@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="DAX and visual construction walkthrough for Returns Analysis" name="description"/>
+  <title>
+   Returns Analysis | Retail Intelligence
+  </title>
+  <link href="assets/styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    <div class="brand-mark">
+     R
+    </div>
+    <div>
+     <strong>
+      Retail Intelligence
+     </strong>
+     <small>
+      POWER BI PORTFOLIO
+     </small>
+    </div>
+   </div>
+   <nav class="nav">
+    <div class="nav-label">
+     PROJECT
+    </div>
+    <a class="" href="index.html">
+     <span class="ico">
+      ⌂
+     </span>
+     Overview
+    </a>
+    <a class="" href="problem.html">
+     <span class="ico">
+      ◈
+     </span>
+     Business problem
+    </a>
+    <a class="" href="report.html">
+     <span class="ico">
+      ▤
+     </span>
+     Full report PDF
+    </a>
+    <a class="" href="architecture.html">
+     <span class="ico">
+      ⌘
+     </span>
+     Data architecture
+    </a>
+    <a class="" href="analytics.html">
+     <span class="ico">
+      ⌁
+     </span>
+     Analytics inventory
+    </a>
+    <a class="" href="technical.html">
+     <span class="ico">
+      ⌗
+     </span>
+     DAX library
+    </a>
+    <div class="nav-label">
+     REPORT WALKTHROUGHS · 9 PAGES
+    </div>
+    <a class="page-link" href="executive-overview.html">
+     ↳ Executive Overview
+    </a>
+    <a class="page-link" href="product-analytics.html">
+     ↳ Product Analytics
+    </a>
+    <a class="page-link" href="store-performance.html">
+     ↳ Store Performance
+    </a>
+    <a class="page-link" href="supplier-performance.html">
+     ↳ Supplier Performance
+    </a>
+    <a class="page-link" href="profitability-analytics.html">
+     ↳ Profitability Analytics
+    </a>
+    <a class="page-link active" href="returns-analysis.html">
+     ↳ Returns Analysis
+    </a>
+    <a class="page-link" href="inventory-analytics.html">
+     ↳ Inventory Analytics
+    </a>
+    <a class="page-link" href="statistical-analysis.html">
+     ↳ Statistical Analysis
+    </a>
+    <a class="page-link" href="sales-forecasting.html">
+     ↳ Sales Forecasting
+    </a>
+   </nav>
+  </aside>
+  <main class="main">
+   
+   <section class="hero">
+    
+    <h1>
+     Returns Analysis
+    </h1>
+    <p>
+     This walkthrough documents the actual report page, its 8 visuals, the field wells stored in the PBIP definition, and the DAX measures or calculated columns used by those visuals.
+    </p>
+    <div class="hero-meta">
+     <span class="chip">
+      8 visuals
+     </span>
+     <span class="chip">
+      3 DAX measures incl. dependencies
+     </span>
+     <span class="chip">
+      PDF page 6 of 9
+     </span>
+    </div>
+   </section>
+   
+   <figure class="image-panel">
+    <a href="assets/report-pages/page-6.png" target="_blank">
+     <img alt="Power BI report page 6: Returns Analysis" class="report-shot" loading="lazy" src="assets/report-pages/page-6.png"/>
+    </a>
+    <figcaption class="image-caption">
+     <span>
+      Original Power BI report page · PDF page 6/9
+     </span>
+     <a href="assets/report-pages/page-6.png" target="_blank">
+      Open full-size image ↗
+     </a>
+    </figcaption>
+   </figure>
+   <h2 class="section-title">
+    Visual-by-visual construction
+   </h2>
+   
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 01
+     </span>
+     <span class="type-pill">
+      Slicer
+     </span>
+    </div>
+    <h3>
+     Slicer: Product Category
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Values
+       </span>
+       <code>
+        DimProduct.Product Category
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 635 · Y 20 · W 650 · H 76
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the slicer page and insert a
+        <b>
+         Slicer
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Category
+        </code>
+        into the
+        <b>
+         Values
+        </b>
+        field well.
+       </li>
+       <li>
+        Keep the slicer connected to the page visuals through the report interaction settings. Selecting a value filters visuals that receive the slicer interaction.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <p class="muted">
+       This visual is a slicer or uses fields without a dedicated DAX measure. Its filter/selection behavior is driven by the assigned model column.
+      </p>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 02
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Return Sales Value
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Return Sales Value
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 116 · W 608 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Sales Value
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Sales Value
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Sales Value =
+ABS(
+			    CALCULATE(
+			        SUM(Sales[Sales Amount]),
+			        Sales[Is Return] = 1
+			    )
+			)</code></pre>
+       <p class="explain">
+        Absolute value of sales amount on rows flagged as returns.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 03
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Return Transactions
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Return Transactions
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 656 · Y 116 · W 608 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Transactions
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Transactions
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+       <p class="explain">
+        Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 04
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Return Rate %
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Return Rate %
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1284 · Y 116 · W 608 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Rate %
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Transactions
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+       <p class="explain">
+        Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Rate %
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Rate % =
+DIVIDE(
+			    [Return Transactions],
+			    COUNTROWS(Sales),
+			    0
+			)</code></pre>
+       <p class="explain">
+        Return rows divided by all sales rows in the current context. This is row-based, not a distinct transaction-ID rate.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 05
+     </span>
+     <span class="type-pill">
+      Line chart
+     </span>
+    </div>
+    <h3>
+     Line chart: Year Month, Return Transactions
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimDate.Year Month
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sales.Return Transactions
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 272 · W 922 · H 380
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the line chart page and insert a
+        <b>
+         Line chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimDate.Year Month
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Transactions
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Transactions
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+       <p class="explain">
+        Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 06
+     </span>
+     <span class="type-pill">
+      Clustered column chart
+     </span>
+    </div>
+    <h3>
+     Clustered column chart: Product Category, Return Sales Value
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimProduct.Product Category
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sales.Return Sales Value
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 970 · Y 272 · W 922 · H 380
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered column chart page and insert a
+        <b>
+         Clustered column chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Category
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Sales Value
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Sales Value
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Sales Value =
+ABS(
+			    CALCULATE(
+			        SUM(Sales[Sales Amount]),
+			        Sales[Is Return] = 1
+			    )
+			)</code></pre>
+       <p class="explain">
+        Absolute value of sales amount on rows flagged as returns.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 07
+     </span>
+     <span class="type-pill">
+      Clustered bar chart
+     </span>
+    </div>
+    <h3>
+     Clustered bar chart: Product Category, Return Transactions
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimProduct.Product Category
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sales.Return Transactions
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 672 · W 922 · H 380
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered bar chart page and insert a
+        <b>
+         Clustered bar chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Category
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Transactions
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Transactions
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+       <p class="explain">
+        Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 08
+     </span>
+     <span class="type-pill">
+      Clustered bar chart
+     </span>
+    </div>
+    <h3>
+     Clustered bar chart: Product Display Name, Return Transactions
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimProduct.Product Display Name
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sales.Return Transactions
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 970 · Y 672 · W 922 · H 380
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered bar chart page and insert a
+        <b>
+         Clustered bar chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Display Name
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Transactions
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Transactions
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+       <p class="explain">
+        Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Product Display Name
+        </strong>
+        <span>
+         DimProduct calculated column
+        </span>
+       </summary>
+       <pre class="dax"><code>Product Display Name =
+VAR _Description =
+			    TRIM(DimProduct[Product Description])
+			VAR _ProductCode =
+			    RIGHT(DimProduct[Product No], 6)
+			RETURN
+			    _Description &amp; " (" &amp; _ProductCode &amp; ")"</code></pre>
+       <p class="explain">
+        Calculated column expression extracted from the semantic model.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <h2 class="section-title">
+    Page DAX library
+   </h2>
+   
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Sales Value
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Sales Value =
+ABS(
+			    CALCULATE(
+			        SUM(Sales[Sales Amount]),
+			        Sales[Is Return] = 1
+			    )
+			)</code></pre>
+    <p class="explain">
+     Absolute value of sales amount on rows flagged as returns.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Transactions
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+    <p class="explain">
+     Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Rate %
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Rate % =
+DIVIDE(
+			    [Return Transactions],
+			    COUNTROWS(Sales),
+			    0
+			)</code></pre>
+    <p class="explain">
+     Return rows divided by all sales rows in the current context. This is row-based, not a distinct transaction-ID rate.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      DimProduct.Product Display Name
+     </strong>
+     <span>
+      Calculated column
+     </span>
+    </summary>
+    <pre class="dax"><code>Product Display Name =
+VAR _Description =
+			    TRIM(DimProduct[Product Description])
+			VAR _ProductCode =
+			    RIGHT(DimProduct[Product No], 6)
+			RETURN
+			    _Description &amp; " (" &amp; _ProductCode &amp; ")"</code></pre>
+    <p class="explain">
+     Calculated column expression from the semantic model.
+    </p>
+   </details>
+   <div class="callout">
+    
+   </div>
+   <div style="margin-top:24px">
+    <a class="btn secondary" href="profitability-analytics.html">
+     ← Previous
+    </a>
+    <a class="btn" href="inventory-analytics.html">
+     Next walkthrough →
+    </a>
+   </div>
+   
+  </main>
+ </body>
+</html>

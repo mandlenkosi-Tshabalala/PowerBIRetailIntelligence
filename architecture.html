@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Retail analytics portfolio" name="description"/>
+  <title>
+   Data architecture | Retail Intelligence
+  </title>
+  <link href="assets/styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    <div class="brand-mark">
+     R
+    </div>
+    <div>
+     <strong>
+      Retail Intelligence
+     </strong>
+     <small>
+      POWER BI PORTFOLIO
+     </small>
+    </div>
+   </div>
+   <nav class="nav">
+    <div class="nav-label">
+     PROJECT
+    </div>
+    <a class="" href="index.html">
+     <span class="ico">
+      ⌂
+     </span>
+     Overview
+    </a>
+    <a class="" href="problem.html">
+     <span class="ico">
+      ◈
+     </span>
+     Business problem
+    </a>
+    <a class="" href="report.html">
+     <span class="ico">
+      ▤
+     </span>
+     Full report PDF
+    </a>
+    <a class="active" href="architecture.html">
+     <span class="ico">
+      ⌘
+     </span>
+     Data architecture
+    </a>
+    <a class="" href="analytics.html">
+     <span class="ico">
+      ⌁
+     </span>
+     Analytics inventory
+    </a>
+    <a class="" href="technical.html">
+     <span class="ico">
+      ⌗
+     </span>
+     DAX library
+    </a>
+    <div class="nav-label">
+     REPORT WALKTHROUGHS · 9 PAGES
+    </div>
+    <a class="page-link" href="executive-overview.html">
+     ↳ Executive Overview
+    </a>
+    <a class="page-link" href="product-analytics.html">
+     ↳ Product Analytics
+    </a>
+    <a class="page-link" href="store-performance.html">
+     ↳ Store Performance
+    </a>
+    <a class="page-link" href="supplier-performance.html">
+     ↳ Supplier Performance
+    </a>
+    <a class="page-link" href="profitability-analytics.html">
+     ↳ Profitability Analytics
+    </a>
+    <a class="page-link" href="returns-analysis.html">
+     ↳ Returns Analysis
+    </a>
+    <a class="page-link" href="inventory-analytics.html">
+     ↳ Inventory Analytics
+    </a>
+    <a class="page-link" href="statistical-analysis.html">
+     ↳ Statistical Analysis
+    </a>
+    <a class="page-link" href="sales-forecasting.html">
+     ↳ Sales Forecasting
+    </a>
+   </nav>
+  </aside>
+  <main class="main">
+   
+   <section class="hero">
+    <h1>
+     Data architecture
+    </h1>
+    <p>
+     A fact constellation with two fact tables, Sales and Inventory, sharing four descriptive dimensions. This is not a single-fact star schema.
+    </p>
+   </section>
+   <div class="stats">
+    <div class="stat">
+     <b>
+      2
+     </b>
+     <span>
+      FACT TABLES
+     </span>
+    </div>
+    <div class="stat">
+     <b>
+      4
+     </b>
+     <span>
+      SHARED DIMENSIONS
+     </span>
+    </div>
+    <div class="stat">
+     <b>
+      9
+     </b>
+     <span>
+      RELATIONSHIPS IN MODEL DEFINITION
+     </span>
+    </div>
+    <div class="stat">
+     <b>
+      55
+     </b>
+     <span>
+      MODEL COLUMNS
+     </span>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>
+     Model structure
+    </h3>
+    <p>
+     <b>
+      Sales
+     </b>
+     and
+     <b>
+      Inventory
+     </b>
+     are the fact tables. Both connect to
+     <b>
+      DimProduct
+     </b>
+     ,
+     <b>
+      DimStore
+     </b>
+     ,
+     <b>
+      DimSupplier
+     </b>
+     and
+     <b>
+      DimDate
+     </b>
+     
+   </div>
+   <h2 class="section-title">
+    Model tables and columns
+   </h2>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Table
+       </th>
+       <th>
+        Role
+       </th>
+       <th>
+        Columns
+       </th>
+       <th>
+        Measures
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        DimDate
+       </td>
+       <td>
+        Dimension
+       </td>
+       <td>
+        9
+       </td>
+       <td>
+        0
+       </td>
+      </tr>
+      <tr>
+       <td>
+        DimProduct
+       </td>
+       <td>
+        Dimension
+       </td>
+       <td>
+        8
+       </td>
+       <td>
+        11
+       </td>
+      </tr>
+      <tr>
+       <td>
+        DimStore
+       </td>
+       <td>
+        Dimension
+       </td>
+       <td>
+        1
+       </td>
+       <td>
+        4
+       </td>
+      </tr>
+      <tr>
+       <td>
+        DimSupplier
+       </td>
+       <td>
+        Dimension
+       </td>
+       <td>
+        1
+       </td>
+       <td>
+        4
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Inventory
+       </td>
+       <td>
+        Fact
+       </td>
+       <td>
+        18
+       </td>
+       <td>
+        16
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Sales
+       </td>
+       <td>
+        Fact
+       </td>
+       <td>
+        18
+       </td>
+       <td>
+        42
+       </td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   <h2 class="section-title">
+    Relationship endpoints
+   </h2>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>
+        From
+       </th>
+       <th>
+        To
+       </th>
+       <th>
+        Purpose
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        Sales[Supplier]
+       </td>
+       <td>
+        DimSupplier[Supplier]
+       </td>
+       <td>
+        Sales by supplier
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Inventory[Supplier]
+       </td>
+       <td>
+        DimSupplier[Supplier]
+       </td>
+       <td>
+        Stock by supplier
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Sales[Product No]
+       </td>
+       <td>
+        DimProduct[Product No]
+       </td>
+       <td>
+        Sales by product attributes
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Inventory[Product No]
+       </td>
+       <td>
+        DimProduct[Product No]
+       </td>
+       <td>
+        Inventory by product attributes
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Sales[Store]
+       </td>
+       <td>
+        DimStore[Store]
+       </td>
+       <td>
+        Sales by store
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Inventory[Store]
+       </td>
+       <td>
+        DimStore[Store]
+       </td>
+       <td>
+        Inventory by store
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Sales[Transaction Date]
+       </td>
+       <td>
+        DimDate[Date]
+       </td>
+       <td>
+        Sales time analysis
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Inventory[Start Date]
+       </td>
+       <td>
+        DimDate[Date]
+       </td>
+       <td>
+        Inventory start-date analysis
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Inventory[End Date]
+       </td>
+       <td>
+        LocalDateTable
+       </td>
+       <td>
+        Auto date hierarchy
+       </td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+   
+  </main>
+ </body>
+</html>

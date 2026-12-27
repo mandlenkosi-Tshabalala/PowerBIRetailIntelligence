@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="DAX and visual construction walkthrough for Inventory Analytics" name="description"/>
+  <title>
+   Inventory Analytics | Retail Intelligence
+  </title>
+  <link href="assets/styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    <div class="brand-mark">
+     R
+    </div>
+    <div>
+     <strong>
+      Retail Intelligence
+     </strong>
+     <small>
+      POWER BI PORTFOLIO
+     </small>
+    </div>
+   </div>
+   <nav class="nav">
+    <div class="nav-label">
+     PROJECT
+    </div>
+    <a class="" href="index.html">
+     <span class="ico">
+      ⌂
+     </span>
+     Overview
+    </a>
+    <a class="" href="problem.html">
+     <span class="ico">
+      ◈
+     </span>
+     Business problem
+    </a>
+    <a class="" href="report.html">
+     <span class="ico">
+      ▤
+     </span>
+     Full report PDF
+    </a>
+    <a class="" href="architecture.html">
+     <span class="ico">
+      ⌘
+     </span>
+     Data architecture
+    </a>
+    <a class="" href="analytics.html">
+     <span class="ico">
+      ⌁
+     </span>
+     Analytics inventory
+    </a>
+    <a class="" href="technical.html">
+     <span class="ico">
+      ⌗
+     </span>
+     DAX library
+    </a>
+    <div class="nav-label">
+     REPORT WALKTHROUGHS · 9 PAGES
+    </div>
+    <a class="page-link" href="executive-overview.html">
+     ↳ Executive Overview
+    </a>
+    <a class="page-link" href="product-analytics.html">
+     ↳ Product Analytics
+    </a>
+    <a class="page-link" href="store-performance.html">
+     ↳ Store Performance
+    </a>
+    <a class="page-link" href="supplier-performance.html">
+     ↳ Supplier Performance
+    </a>
+    <a class="page-link" href="profitability-analytics.html">
+     ↳ Profitability Analytics
+    </a>
+    <a class="page-link" href="returns-analysis.html">
+     ↳ Returns Analysis
+    </a>
+    <a class="page-link active" href="inventory-analytics.html">
+     ↳ Inventory Analytics
+    </a>
+    <a class="page-link" href="statistical-analysis.html">
+     ↳ Statistical Analysis
+    </a>
+    <a class="page-link" href="sales-forecasting.html">
+     ↳ Sales Forecasting
+    </a>
+   </nav>
+  </aside>
+  <main class="main">
+   
+   <section class="hero">
+    
+    <h1>
+     Inventory Analytics
+    </h1>
+    <p>
+     This walkthrough documents the actual report page, its 10 visuals, the field wells stored in the PBIP definition, and the DAX measures or calculated columns used by those visuals.
+    </p>
+    <div class="hero-meta">
+     <span class="chip">
+      10 visuals
+     </span>
+     <span class="chip">
+      5 DAX measures incl. dependencies
+     </span>
+     <span class="chip">
+      PDF page 7 of 9
+     </span>
+    </div>
+   </section>
+   
+   <figure class="image-panel">
+    <a href="assets/report-pages/page-7.png" target="_blank">
+     <img alt="Power BI report page 7: Inventory Analytics" class="report-shot" loading="lazy" src="assets/report-pages/page-7.png"/>
+    </a>
+    <figcaption class="image-caption">
+     <span>
+      Original Power BI report page · PDF page 7/9
+     </span>
+     <a href="assets/report-pages/page-7.png" target="_blank">
+      Open full-size image ↗
+     </a>
+    </figcaption>
+   </figure>
+   <h2 class="section-title">
+    Visual-by-visual construction
+   </h2>
+   <p class="lead">
+    The visual type, projected fields, field roles and canvas coordinates below are extracted from the PBIP visualContainer definitions. The build instructions translate those field roles into the Power BI Desktop steps.
+   </p>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 01
+     </span>
+     <span class="type-pill">
+      Slicer
+     </span>
+    </div>
+    <h3>
+     Slicer: Store
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Values
+       </span>
+       <code>
+        DimStore.Store
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 300 · Y 20 · W 650 · H 76
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the slicer page and insert a
+        <b>
+         Slicer
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimStore.Store
+        </code>
+        into the
+        <b>
+         Values
+        </b>
+        field well.
+       </li>
+       <li>
+        Keep the slicer connected to the page visuals through the report interaction settings. Selecting a value filters visuals that receive the slicer interaction.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <p class="muted">
+       This visual is a slicer or uses fields without a dedicated DAX measure. Its filter/selection behavior is driven by the assigned model column.
+      </p>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 02
+     </span>
+     <span class="type-pill">
+      Slicer
+     </span>
+    </div>
+    <h3>
+     Slicer: Product Category
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Values
+       </span>
+       <code>
+        DimProduct.Product Category
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 970 · Y 20 · W 650 · H 76
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the slicer page and insert a
+        <b>
+         Slicer
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Category
+        </code>
+        into the
+        <b>
+         Values
+        </b>
+        field well.
+       </li>
+       <li>
+        Keep the slicer connected to the page visuals through the report interaction settings. Selecting a value filters visuals that receive the slicer interaction.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <p class="muted">
+       This visual is a slicer or uses fields without a dedicated DAX measure. Its filter/selection behavior is driven by the assigned model column.
+      </p>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 03
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Current Stock Quantity
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Inventory.Current Stock Quantity
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 116 · W 356.8 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Stock Quantity
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Stock Quantity
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Stock Quantity =
+CALCULATE(
+			    SUM(Inventory[Qty on hand]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+       <p class="explain">
+        Sum of quantity on hand for current inventory records.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 04
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Current Negative Stock Records
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Inventory.Current Negative Stock Records
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 404.8 · Y 116 · W 356.8 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Negative Stock Records
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Negative Stock Records
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Negative Stock Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[End Date] = DATE(9999, 12, 31),
+			    Inventory[Qty on hand] &lt; 0
+			)</code></pre>
+       <p class="explain">
+        Count of current inventory records with negative quantity on hand.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 05
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Current Inventory Records
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Inventory.Current Inventory Records
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 781.6 · Y 116 · W 356.8 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Inventory Records
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Inventory Records
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Inventory Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+       <p class="explain">
+        Number of inventory rows whose End Date equals 31 December 9999, the model’s current-record marker.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 06
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Current Stock Selling Value
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Inventory.Current Stock Selling Value
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1158.4 · Y 116 · W 356.8 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Stock Selling Value
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Stock Selling Value
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Stock Selling Value =
+CALCULATE(
+			    SUM(Inventory[Stocks Selling Amount]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+       <p class="explain">
+        Sum of selling value for current inventory records.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 07
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Current Stock Cost Value
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Inventory.Current Stock Cost Value
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1535.2 · Y 116 · W 356.8 · H 132
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Stock Cost Value
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Stock Cost Value
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Stock Cost Value =
+CALCULATE(
+			    SUM(Inventory[Cost of Stocks]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+       <p class="explain">
+        Sum of cost value for current inventory records.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 08
+     </span>
+     <span class="type-pill">
+      Clustered bar chart
+     </span>
+    </div>
+    <h3>
+     Clustered bar chart: Product Display Name, Current Stock Quantity
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimProduct.Product Display Name
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Inventory.Current Stock Quantity
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 272 · W 922 · H 405.6
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered bar chart page and insert a
+        <b>
+         Clustered bar chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Display Name
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Stock Quantity
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Stock Quantity
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Stock Quantity =
+CALCULATE(
+			    SUM(Inventory[Qty on hand]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+       <p class="explain">
+        Sum of quantity on hand for current inventory records.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Product Display Name
+        </strong>
+        <span>
+         DimProduct calculated column
+        </span>
+       </summary>
+       <pre class="dax"><code>Product Display Name =
+VAR _Description =
+			    TRIM(DimProduct[Product Description])
+			VAR _ProductCode =
+			    RIGHT(DimProduct[Product No], 6)
+			RETURN
+			    _Description &amp; " (" &amp; _ProductCode &amp; ")"</code></pre>
+       <p class="explain">
+        Calculated column expression extracted from the semantic model.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 09
+     </span>
+     <span class="type-pill">
+      Clustered bar chart
+     </span>
+    </div>
+    <h3>
+     Clustered bar chart: Store, Current Stock Quantity
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimStore.Store
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Inventory.Current Stock Quantity
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 970 · Y 272 · W 922 · H 405.6
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered bar chart page and insert a
+        <b>
+         Clustered bar chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimStore.Store
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Stock Quantity
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Stock Quantity
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Stock Quantity =
+CALCULATE(
+			    SUM(Inventory[Qty on hand]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+       <p class="explain">
+        Sum of quantity on hand for current inventory records.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 10
+     </span>
+     <span class="type-pill">
+      Clustered bar chart
+     </span>
+    </div>
+    <h3>
+     Clustered bar chart: Product Category, Current Stock Selling Value
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimProduct.Product Category
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Inventory.Current Stock Selling Value
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 697.6 · W 1864 · H 354.4
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered bar chart page and insert a
+        <b>
+         Clustered bar chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Category
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Inventory.Current Stock Selling Value
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Current Stock Selling Value
+        </strong>
+        <span>
+         Inventory measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Current Stock Selling Value =
+CALCULATE(
+			    SUM(Inventory[Stocks Selling Amount]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+       <p class="explain">
+        Sum of selling value for current inventory records.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <h2 class="section-title">
+    Page DAX library
+   </h2>
+   
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Quantity
+     </strong>
+     <span>
+      Inventory measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Quantity =
+CALCULATE(
+			    SUM(Inventory[Qty on hand]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Sum of quantity on hand for current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Negative Stock Records
+     </strong>
+     <span>
+      Inventory measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Negative Stock Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[End Date] = DATE(9999, 12, 31),
+			    Inventory[Qty on hand] &lt; 0
+			)</code></pre>
+    <p class="explain">
+     Count of current inventory records with negative quantity on hand.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Inventory Records
+     </strong>
+     <span>
+      Inventory measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Inventory Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Number of inventory rows whose End Date equals 31 December 9999, the model’s current-record marker.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Selling Value
+     </strong>
+     <span>
+      Inventory measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Selling Value =
+CALCULATE(
+			    SUM(Inventory[Stocks Selling Amount]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Sum of selling value for current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Cost Value
+     </strong>
+     <span>
+      Inventory measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Cost Value =
+CALCULATE(
+			    SUM(Inventory[Cost of Stocks]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Sum of cost value for current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      DimProduct.Product Display Name
+     </strong>
+     <span>
+      Calculated column
+     </span>
+    </summary>
+    <pre class="dax"><code>Product Display Name =
+VAR _Description =
+			    TRIM(DimProduct[Product Description])
+			VAR _ProductCode =
+			    RIGHT(DimProduct[Product No], 6)
+			RETURN
+			    _Description &amp; " (" &amp; _ProductCode &amp; ")"</code></pre>
+    <p class="explain">
+     Calculated column expression from the semantic model.
+    </p>
+   </details>
+   <div class="callout">
+    
+   </div>
+   <div style="margin-top:24px">
+    <a class="btn secondary" href="returns-analysis.html">
+     ← Previous
+    </a>
+    <a class="btn" href="statistical-analysis.html">
+     Next walkthrough →
+    </a>
+   </div>
+   
+  </main>
+ </body>
+</html>

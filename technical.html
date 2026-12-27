@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Retail analytics portfolio" name="description"/>
+  <title>
+   Technical library | Retail Intelligence
+  </title>
+  <link href="assets/styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    <div class="brand-mark">
+     R
+    </div>
+    <div>
+     <strong>
+      Retail Intelligence
+     </strong>
+     <small>
+      POWER BI PORTFOLIO
+     </small>
+    </div>
+   </div>
+   <nav class="nav">
+    <div class="nav-label">
+     PROJECT
+    </div>
+    <a class="" href="index.html">
+     <span class="ico">
+      ⌂
+     </span>
+     Overview
+    </a>
+    <a class="" href="problem.html">
+     <span class="ico">
+      ◈
+     </span>
+     Business problem
+    </a>
+    <a class="" href="report.html">
+     <span class="ico">
+      ▤
+     </span>
+     Full report PDF
+    </a>
+    <a class="" href="architecture.html">
+     <span class="ico">
+      ⌘
+     </span>
+     Data architecture
+    </a>
+    <a class="" href="analytics.html">
+     <span class="ico">
+      ⌁
+     </span>
+     Analytics inventory
+    </a>
+    <a class="active" href="technical.html">
+     <span class="ico">
+      ⌗
+     </span>
+     DAX library
+    </a>
+    <div class="nav-label">
+     REPORT WALKTHROUGHS · 9 PAGES
+    </div>
+    <a class="page-link" href="executive-overview.html">
+     ↳ Executive Overview
+    </a>
+    <a class="page-link" href="product-analytics.html">
+     ↳ Product Analytics
+    </a>
+    <a class="page-link" href="store-performance.html">
+     ↳ Store Performance
+    </a>
+    <a class="page-link" href="supplier-performance.html">
+     ↳ Supplier Performance
+    </a>
+    <a class="page-link" href="profitability-analytics.html">
+     ↳ Profitability Analytics
+    </a>
+    <a class="page-link" href="returns-analysis.html">
+     ↳ Returns Analysis
+    </a>
+    <a class="page-link" href="inventory-analytics.html">
+     ↳ Inventory Analytics
+    </a>
+    <a class="page-link" href="statistical-analysis.html">
+     ↳ Statistical Analysis
+    </a>
+    <a class="page-link" href="sales-forecasting.html">
+     ↳ Sales Forecasting
+    </a>
+   </nav>
+  </aside>
+  <main class="main">
+   
+   <section class="hero">
+    <h1>
+     Technical library
+    </h1>
+    <p>
+     All 73 non-empty DAX measures extracted from the semantic model, plus the calculated-column expressions. The page walkthroughs show the subset used on each report page.
+    </p>
+   </section>
+   <h2 class="section-title">
+    DAX measures
+   </h2>
+   <details class="formula">
+    <summary>
+     <strong>
+      Product Sales Rank
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Product Sales Rank =
+RANKX(
+			    ALLSELECTED(DimProduct[Product No]),
+			    [Net Sales],
+			    ,
+			    DESC,
+			    DENSE
+			)</code></pre>
+    <p class="explain">
+     Dense descending rank of products by net sales within the selected product set.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Bottom Product Rank
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Bottom Product Rank =
+RANKX(
+			    ALLSELECTED(DimProduct[Product No]),
+			    [Net Sales],
+			    ,
+			    ASC,
+			    DENSE
+			)</code></pre>
+    <p class="explain">
+     Dense ascending rank of products by net sales within the selected product set.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Top 10 Product Flag
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Top 10 Product Flag =
+IF(
+			    [Product Sales Rank] &lt;= 10,
+			    1,
+			    0
+			)</code></pre>
+    <p class="explain">
+     Returns 1 when a product’s sales rank is 10 or better, otherwise 0.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Bottom 10 Product Flag
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Bottom 10 Product Flag =
+IF(
+			    [Bottom Product Rank] &lt;= 10,
+			    1,
+			    0
+			)</code></pre>
+    <p class="explain">
+     Returns 1 when a product’s ascending sales rank is 10 or better, otherwise 0.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Product Units Rank
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Product Units Rank =
+RANKX(
+			    ALLSELECTED(DimProduct[Product No]),
+			    [Total Units Sold],
+			    ,
+			    DESC,
+			    DENSE
+			)</code></pre>
+    <p class="explain">
+     Dense descending rank of products by units sold within the selected product set.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Category Sales Rank
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Category Sales Rank =
+RANKX(
+			    ALLSELECTED(DimProduct[Product Category]),
+			    [Net Sales],
+			    ,
+			    DESC,
+			    DENSE
+			)</code></pre>
+    <p class="explain">
+     Dense descending rank of product categories by net sales within the selected category set.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Category Contribution %
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Category Contribution % =
+DIVIDE(
+			    [Net Sales],
+			    CALCULATE(
+			        [Net Sales],
+			        ALLSELECTED(DimProduct[Product Category])
+			    ),
+			    0
+			)</code></pre>
+    <p class="explain">
+     Category net sales divided by total net sales across the selected categories.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Sales per Product
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Sales per Product =
+AVERAGEX(
+			    VALUES(DimProduct[Product No]),
+			    [Net Sales]
+			)</code></pre>
+    <p class="explain">
+     Average net sales across products visible in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Units per Product
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Units per Product =
+AVERAGEX(
+			    VALUES(DimProduct[Product No]),
+			    [Total Units Sold]
+			)</code></pre>
+    <p class="explain">
+     Average units sold across products visible in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Product Cumulative Sales %
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Product Cumulative Sales % =
+VAR CurrentRank =
+			    [Product Sales Rank]
+			
+			VAR RankedProducts =
+			    FILTER(
+			        ALLSELECTED(DimProduct[Product No]),
+			        CALCULATE([Product Sales Rank]) &lt;= CurrentRank
+			    )
+			
+			VAR CumulativeSales =
+			    SUMX(
+			        RankedProducts,
+			        CALCULATE([Net Sales])
+			    )
+			
+			VAR TotalSelectedSales =
+			    CALCULATE(
+			        [Net Sales],
+			        ALLSELECTED(DimProduct[Product No])
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        CumulativeSales,
+			        TotalSelectedSales,
+			        0
+			    )</code></pre>
+    <p class="explain">
+     Cumulative product sales through the current product’s sales rank, divided by total selected product sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Product ABC Classification
+     </strong>
+     <span>
+      DimProduct
+     </span>
+    </summary>
+    <pre class="dax"><code>Product ABC Classification =
+VAR Contribution =
+			    [Product Cumulative Sales %]
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK([Net Sales]), BLANK(),
+			        Contribution &lt;= 0.80, "A",
+			        Contribution &lt;= 0.95, "B",
+			        "C"
+			    )</code></pre>
+    <p class="explain">
+     Dynamic ABC label based on cumulative sales contribution: A through 80%, B through 95%, then C.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Store Sales Rank
+     </strong>
+     <span>
+      DimStore
+     </span>
+    </summary>
+    <pre class="dax"><code>Store Sales Rank =
+RANKX(
+			    ALLSELECTED(DimStore[Store]),
+			    [Net Sales],
+			    ,
+			    DESC,
+			    DENSE
+			)</code></pre>
+    <p class="explain">
+     Dense descending rank of stores by net sales in the selected store set.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Store Contribution %
+     </strong>
+     <span>
+      DimStore
+     </span>
+    </summary>
+    <pre class="dax"><code>Store Contribution % =
+DIVIDE(
+			    [Net Sales],
+			    CALCULATE(
+			        [Net Sales],
+			        ALLSELECTED(DimStore[Store])
+			    ),
+			    0
+			)</code></pre>
+    <p class="explain">
+     Store net sales divided by total net sales across selected stores.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Sales per Store
+     </strong>
+     <span>
+      DimStore
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Sales per Store =
+AVERAGEX(
+			    VALUES(DimStore[Store]),
+			    [Net Sales]
+			)</code></pre>
+    <p class="explain">
+     Average net sales across stores visible in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Stores
+     </strong>
+     <span>
+      DimStore
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Stores =
+DISTINCTCOUNT(DimStore[Store])</code></pre>
+    <p class="explain">
+     Distinct count of stores in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Sales per Supplier
+     </strong>
+     <span>
+      DimSupplier
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Sales per Supplier =
+AVERAGEX(
+			    VALUES(DimSupplier[Supplier]),
+			    [Net Sales]
+			)</code></pre>
+    <p class="explain">
+     Average net sales across suppliers visible in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Suppliers
+     </strong>
+     <span>
+      DimSupplier
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Suppliers =
+DISTINCTCOUNT(DimSupplier[Supplier])</code></pre>
+    <p class="explain">
+     Distinct count of suppliers in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Supplier Sales Rank
+     </strong>
+     <span>
+      DimSupplier
+     </span>
+    </summary>
+    <pre class="dax"><code>Supplier Sales Rank =
+RANKX(
+			    ALLSELECTED(DimSupplier[Supplier]),
+			    [Net Sales],
+			    ,
+			    DESC,
+			    DENSE
+			)</code></pre>
+    <p class="explain">
+     Dense descending rank of suppliers by net sales in the selected supplier set.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Supplier Contribution %
+     </strong>
+     <span>
+      DimSupplier
+     </span>
+    </summary>
+    <pre class="dax"><code>Supplier Contribution % =
+DIVIDE(
+			    [Net Sales],
+			    CALCULATE(
+			        [Net Sales],
+			        ALLSELECTED(DimSupplier[Supplier])
+			    ),
+			    0
+			)</code></pre>
+    <p class="explain">
+     Supplier net sales divided by total net sales across selected suppliers.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Inventory Records
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Inventory Records =
+COUNTROWS(Inventory)</code></pre>
+    <p class="explain">
+     Number of rows in the Inventory table under the current filter context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Negative Stock Records
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Negative Stock Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[Qty on hand] &lt; 0
+			)</code></pre>
+    <p class="explain">
+     Number of inventory rows with quantity on hand below zero.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Stock Selling Value
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Stock Selling Value =
+SUM(Inventory[Stocks Selling Amount])</code></pre>
+    <p class="explain">
+     Sum of inventory selling value across the current inventory context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Stock Cost Value
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Stock Cost Value =
+SUM(Inventory[Cost of Stocks])</code></pre>
+    <p class="explain">
+     Sum of inventory cost value across the current inventory context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Zero Stock Records
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Zero Stock Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[Qty on hand] = 0
+			)</code></pre>
+    <p class="explain">
+     Number of inventory rows with quantity on hand equal to zero.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Inventory Records
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Inventory Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Number of inventory rows whose End Date equals 31 December 9999, the model’s current-record marker.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Quantity
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Quantity =
+CALCULATE(
+			    SUM(Inventory[Qty on hand]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Sum of quantity on hand for current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Selling Value
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Selling Value =
+CALCULATE(
+			    SUM(Inventory[Stocks Selling Amount]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Sum of selling value for current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Cost Value
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Cost Value =
+CALCULATE(
+			    SUM(Inventory[Cost of Stocks]),
+			    Inventory[End Date] = DATE(9999, 12, 31)
+			)</code></pre>
+    <p class="explain">
+     Sum of cost value for current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Negative Stock Records
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Negative Stock Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[End Date] = DATE(9999, 12, 31),
+			    Inventory[Qty on hand] &lt; 0
+			)</code></pre>
+    <p class="explain">
+     Count of current inventory records with negative quantity on hand.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Zero Stock Records
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Zero Stock Records =
+CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[End Date] = DATE(9999, 12, 31),
+			    Inventory[Qty on hand] = 0
+			)</code></pre>
+    <p class="explain">
+     Count of current inventory records with zero quantity on hand.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Value Difference
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Value Difference =
+[Current Stock Selling Value] -
+			[Current Stock Cost Value]</code></pre>
+    <p class="explain">
+     Current stock selling value less current stock cost value. This is a stock valuation spread, not realised sales profit.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Margin %
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Margin % =
+DIVIDE(
+			    [Current Stock Value Difference],
+			    [Current Stock Selling Value],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Current stock value difference divided by current stock selling value.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Negative Stock %
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Negative Stock % =
+DIVIDE(
+			    [Current Negative Stock Records],
+			    [Current Inventory Records],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Current negative-stock records divided by current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Zero Stock %
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Zero Stock % =
+DIVIDE(
+			    [Current Zero Stock Records],
+			    [Current Inventory Records],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Current zero-stock records divided by current inventory records.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Current Stock Selling Value per Unit
+     </strong>
+     <span>
+      Inventory
+     </span>
+    </summary>
+    <pre class="dax"><code>Current Stock Selling Value per Unit =
+DIVIDE(
+			    [Current Stock Selling Value],
+			    [Current Stock Quantity],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Current stock selling value divided by current stock quantity.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Net Sales
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Total sales value in the current filter context. It is the base sales measure used throughout the report.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total COGS
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Total COGS =
+SUM(Sales[Cogs])</code></pre>
+    <p class="explain">
+     Total cost of goods sold associated with the sales rows in the current filter context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Gross Profit
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Gross Profit =
+[Net Sales] - [Total COGS]</code></pre>
+    <p class="explain">
+     Sales value remaining after subtracting cost of goods sold. This is a gross trading contribution, not net profit after operating expenses.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Gross Margin %
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Gross Margin % =
+DIVIDE(
+			    [Gross Profit],
+			    [Net Sales],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Gross profit expressed as a proportion of net sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Units Sold
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Units Sold =
+SUM(Sales[Qty Sold])</code></pre>
+    <p class="explain">
+     Total quantity recorded as sold.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Transactions
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Transactions =
+SUM(Sales[Number of Transactions])</code></pre>
+    <p class="explain">
+     Sum of the source transaction-count field, rather than a distinct count of a transaction ID.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Transactions
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+    <p class="explain">
+     Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Rate %
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Rate % =
+DIVIDE(
+			    [Return Transactions],
+			    COUNTROWS(Sales),
+			    0
+			)</code></pre>
+    <p class="explain">
+     Return rows divided by all sales rows in the current context. This is row-based, not a distinct transaction-ID rate.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Sales Records
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Sales Records =
+COUNTROWS(Sales)</code></pre>
+    <p class="explain">
+     Number of rows in the Sales fact table under the current filters.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Previous Month Sales
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Previous Month Sales =
+CALCULATE(
+			    [Net Sales],
+			    PREVIOUSMONTH(DimDate[Date])
+			)</code></pre>
+    <p class="explain">
+     Net sales for the previous calendar month using the DimDate calendar context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      MoM Sales Change
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>MoM Sales Change =
+[Net Sales] - [Previous Month Sales]</code></pre>
+    <p class="explain">
+     Absolute difference between current net sales and previous-month sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      MoM Growth %
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>MoM Growth % =
+DIVIDE(
+			    [MoM Sales Change],
+			    [Previous Month Sales],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Month-over-month sales change expressed as a proportion of previous-month sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales YTD
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales YTD =
+CALCULATE(
+			    [Net Sales],
+			    DATESYTD(DimDate[Date])
+			)</code></pre>
+    <p class="explain">
+     Net sales accumulated from the start of the year through the current date context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Previous Year
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Previous Year =
+VAR _CurrentYear =
+			    MAXX(
+			        ALLSELECTED(DimDate[Year]),
+			        DimDate[Year]
+			    )
+			VAR _PriorYear =
+			    _CurrentYear - 1
+			RETURN
+			    CALCULATE(
+			        [Net Sales],
+			        REMOVEFILTERS(DimDate),
+			        DimDate[Year] = _PriorYear
+			    )</code></pre>
+    <p class="explain">
+     Net sales for the year immediately preceding the maximum year selected in the current DimDate year selection.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Contribution %
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Contribution % =
+DIVIDE(
+			    [Net Sales],
+			    CALCULATE(
+			        [Net Sales],
+			        ALLSELECTED(DimProduct),
+			        ALLSELECTED(DimStore),
+			        ALLSELECTED(DimSupplier)
+			    ),
+			    0
+			)</code></pre>
+    <p class="explain">
+     Current net sales divided by net sales across the selected product, store and supplier context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Transaction Value
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Transaction Value =
+DIVIDE(
+			    [Net Sales],
+			    [Total Transactions],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Net sales divided by the summed transaction count.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Units per Transaction
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Units per Transaction =
+DIVIDE(
+			    [Total Units Sold],
+			    [Total Transactions],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Units sold divided by the summed transaction count.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales MTD
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales MTD =
+CALCULATE(
+			    [Net Sales],
+			    DATESMTD(DimDate[Date])
+			)</code></pre>
+    <p class="explain">
+     Net sales accumulated from the start of the current month through the current date context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales QTD
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales QTD =
+CALCULATE(
+			    [Net Sales],
+			    DATESQTD(DimDate[Date])
+			)</code></pre>
+    <p class="explain">
+     Net sales accumulated from the start of the current quarter through the current date context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      YoY Sales Growth %
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>YoY Sales Growth % =
+DIVIDE(
+			    [Net Sales] - [Sales Previous Year],
+			    [Sales Previous Year],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Current net sales compared with the Sales Previous Year measure, expressed as a percentage of prior-year sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      COGS % of Sales
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>COGS % of Sales =
+DIVIDE(
+			    [Total COGS],
+			    [Net Sales],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Cost of goods sold as a proportion of net sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Gross Profit per Unit
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Gross Profit per Unit =
+DIVIDE(
+			    [Gross Profit],
+			    [Total Units Sold],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Gross profit divided by total units sold.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average COGS per Unit
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Average COGS per Unit =
+DIVIDE(
+			    [Total COGS],
+			    [Total Units Sold],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Cost of goods sold divided by total units sold.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Sales Value
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Sales Value =
+ABS(
+			    CALCULATE(
+			        SUM(Sales[Sales Amount]),
+			        Sales[Is Return] = 1
+			    )
+			)</code></pre>
+    <p class="explain">
+     Absolute value of sales amount on rows flagged as returns.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Units
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Units =
+ABS(
+			    CALCULATE(
+			        SUM(Sales[Qty Sold]),
+			        Sales[Is Return] = 1
+			    )
+			)</code></pre>
+    <p class="explain">
+     Absolute value of quantity on rows flagged as returns.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Value % of Sales
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Value % of Sales =
+DIVIDE(
+			    [Return Sales Value],
+			    [Net Sales],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Return sales value divided by net sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Units % of Units Sold
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Units % of Units Sold =
+DIVIDE(
+			    [Return Units],
+			    [Total Units Sold],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Returned units divided by total units sold.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Sales Record Value
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Sales Record Value =
+AVERAGE(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Arithmetic mean of Sales Amount at the sales-row level.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Median Sales Record Value
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Median Sales Record Value =
+MEDIAN(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Median Sales Amount across sales rows.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Amount Standard Deviation
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Amount Standard Deviation =
+STDEV.S(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Sample standard deviation of Sales Amount, describing dispersion around the mean.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Amount Variance
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Amount Variance =
+VAR.S(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Sample variance of Sales Amount, the squared measure of dispersion.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Minimum Sales Record
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Minimum Sales Record =
+MIN(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Smallest Sales Amount value in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Maximum Sales Record
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Maximum Sales Record =
+MAX(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Largest Sales Amount value in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales 25th Percentile
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales 25th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.25
+			)</code></pre>
+    <p class="explain">
+     Sales Amount value at the inclusive 25th percentile.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales 75th Percentile
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales 75th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.75
+			)</code></pre>
+    <p class="explain">
+     Sales Amount value at the inclusive 75th percentile.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales 90th Percentile
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales 90th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.90
+			)</code></pre>
+    <p class="explain">
+     Sales Amount value at the inclusive 90th percentile.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Record Z-Score
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Record Z-Score =
+VAR AverageValue =
+			    CALCULATE(
+			        [Average Sales Record Value],
+			        REMOVEFILTERS(Sales)
+			    )
+			
+			VAR StandardDeviation =
+			    CALCULATE(
+			        [Sales Amount Standard Deviation],
+			        REMOVEFILTERS(Sales)
+			    )
+			
+			RETURN
+			    DIVIDE(
+			        SELECTEDVALUE(Sales[Sales Amount]) - AverageValue,
+			        StandardDeviation,
+			        0
+			    )</code></pre>
+    <p class="explain">
+     Standardised distance of the selected sales amount from the overall sales-row mean, measured in sample standard deviations.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Outlier Classification
+     </strong>
+     <span>
+      Sales
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Outlier Classification =
+VAR ZScore =
+			    [Sales Record Z-Score]
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(SELECTEDVALUE(Sales[Sales Amount])), BLANK(),
+			        ABS(ZScore) &gt;= 3, "Extreme Outlier",
+			        ABS(ZScore) &gt;= 2, "Potential Outlier",
+			        "Normal"
+			    )</code></pre>
+    <p class="explain">
+     Classifies a selected sales amount as Normal, Potential Outlier or Extreme Outlier using absolute z-score thresholds of 2 and 3.
+    </p>
+   </details>
+   
+  </main>
+ </body>
+</html>

@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="DAX and visual construction walkthrough for Statistical Analysis" name="description"/>
+  <title>
+   Statistical Analysis | Retail Intelligence
+  </title>
+  <link href="assets/styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    <div class="brand-mark">
+     R
+    </div>
+    <div>
+     <strong>
+      Retail Intelligence
+     </strong>
+     <small>
+      POWER BI PORTFOLIO
+     </small>
+    </div>
+   </div>
+   <nav class="nav">
+    <div class="nav-label">
+     PROJECT
+    </div>
+    <a class="" href="index.html">
+     <span class="ico">
+      ⌂
+     </span>
+     Overview
+    </a>
+    <a class="" href="problem.html">
+     <span class="ico">
+      ◈
+     </span>
+     Business problem
+    </a>
+    <a class="" href="report.html">
+     <span class="ico">
+      ▤
+     </span>
+     Full report PDF
+    </a>
+    <a class="" href="architecture.html">
+     <span class="ico">
+      ⌘
+     </span>
+     Data architecture
+    </a>
+    <a class="" href="analytics.html">
+     <span class="ico">
+      ⌁
+     </span>
+     Analytics inventory
+    </a>
+    <a class="" href="technical.html">
+     <span class="ico">
+      ⌗
+     </span>
+     DAX library
+    </a>
+    <div class="nav-label">
+     REPORT WALKTHROUGHS · 9 PAGES
+    </div>
+    <a class="page-link" href="executive-overview.html">
+     ↳ Executive Overview
+    </a>
+    <a class="page-link" href="product-analytics.html">
+     ↳ Product Analytics
+    </a>
+    <a class="page-link" href="store-performance.html">
+     ↳ Store Performance
+    </a>
+    <a class="page-link" href="supplier-performance.html">
+     ↳ Supplier Performance
+    </a>
+    <a class="page-link" href="profitability-analytics.html">
+     ↳ Profitability Analytics
+    </a>
+    <a class="page-link" href="returns-analysis.html">
+     ↳ Returns Analysis
+    </a>
+    <a class="page-link" href="inventory-analytics.html">
+     ↳ Inventory Analytics
+    </a>
+    <a class="page-link active" href="statistical-analysis.html">
+     ↳ Statistical Analysis
+    </a>
+    <a class="page-link" href="sales-forecasting.html">
+     ↳ Sales Forecasting
+    </a>
+   </nav>
+  </aside>
+  <main class="main">
+   
+   <section class="hero">
+    
+    <h1>
+     Statistical Analysis
+    </h1>
+    <p>
+     This walkthrough documents the actual report page, its 10 visuals, the field wells stored in the PBIP definition, and the DAX measures or calculated columns used by those visuals.
+    </p>
+    <div class="hero-meta">
+     <span class="chip">
+      10 visuals
+     </span>
+     <span class="chip">
+      9 DAX measures incl. dependencies
+     </span>
+     <span class="chip">
+      PDF page 8 of 9
+     </span>
+    </div>
+   </section>
+   
+   <figure class="image-panel">
+    <a href="assets/report-pages/page-8.png" target="_blank">
+     <img alt="Power BI report page 8: Statistical Analysis" class="report-shot" loading="lazy" src="assets/report-pages/page-8.png"/>
+    </a>
+    <figcaption class="image-caption">
+     <span>
+      Original Power BI report page · PDF page 8/9
+     </span>
+     <a href="assets/report-pages/page-8.png" target="_blank">
+      Open full-size image ↗
+     </a>
+    </figcaption>
+   </figure>
+   <h2 class="section-title">
+    Visual-by-visual construction
+   </h2>
+   
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 01
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Sales 25th Percentile
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Sales 25th Percentile
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 28 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Sales 25th Percentile
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Sales 25th Percentile
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Sales 25th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.25
+			)</code></pre>
+       <p class="explain">
+        Sales Amount value at the inclusive 25th percentile.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 02
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Median Sales Record Value
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Median Sales Record Value
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 404.8 · Y 28 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Median Sales Record Value
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Median Sales Record Value
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Median Sales Record Value =
+MEDIAN(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Median Sales Amount across sales rows.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 03
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Sales Amount Standard Deviation
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Sales Amount Standard Deviation
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 781.6 · Y 28 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Sales Amount Standard Deviation
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Sales Amount Standard Deviation
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Sales Amount Standard Deviation =
+STDEV.S(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Sample standard deviation of Sales Amount, describing dispersion around the mean.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 04
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Average Sales Record Value
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Average Sales Record Value
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1158.4 · Y 28 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Average Sales Record Value
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Average Sales Record Value
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Average Sales Record Value =
+AVERAGE(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Arithmetic mean of Sales Amount at the sales-row level.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 05
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Sales 75th Percentile
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Sales 75th Percentile
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1535.2 · Y 28 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Sales 75th Percentile
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Sales 75th Percentile
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Sales 75th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.75
+			)</code></pre>
+       <p class="explain">
+        Sales Amount value at the inclusive 75th percentile.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 06
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Sales Amount Variance
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Sales Amount Variance
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 216.4 · Y 158 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Sales Amount Variance
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Sales Amount Variance
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Sales Amount Variance =
+VAR.S(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Sample variance of Sales Amount, the squared measure of dispersion.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 07
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Maximum Sales Record
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Maximum Sales Record
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 593.2 · Y 158 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Maximum Sales Record
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Maximum Sales Record
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Maximum Sales Record =
+MAX(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Largest Sales Amount value in the current context.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 08
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Minimum Sales Record
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Minimum Sales Record
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 970 · Y 158 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Minimum Sales Record
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Minimum Sales Record
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Minimum Sales Record =
+MIN(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Smallest Sales Amount value in the current context.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 09
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Sales 90th Percentile
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Sales 90th Percentile
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1346.8 · Y 158 · W 356.8 · H 116
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Sales 90th Percentile
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Sales 90th Percentile
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Sales 90th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.90
+			)</code></pre>
+       <p class="explain">
+        Sales Amount value at the inclusive 90th percentile.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 10
+     </span>
+     <span class="type-pill">
+      Clustered column chart
+     </span>
+    </div>
+    <h3>
+     Clustered column chart: Sales Amount (bins), Sales Amount)
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        Sales.Sales Amount (bins)
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sum(Sales.Sales Amount)
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 298 · W 1864 · H 754
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered column chart page and insert a
+        <b>
+         Clustered column chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Sales Amount (bins)
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sum(Sales.Sales Amount)
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Sales Amount (bins)
+        </strong>
+        <span>
+         Sales calculated column
+        </span>
+       </summary>
+       <pre class="dax"><code>Sales Amount (bins) =
+IF(
+				ISBLANK('Sales'[Sales Amount]),
+				BLANK(),
+				IF(
+					'Sales'[Sales Amount] &gt;= 0,
+					ROUNDDOWN('Sales'[Sales Amount] / 50, 0) * 50,
+					ROUNDUP('Sales'[Sales Amount] / 50, 0) * 50
+				)
+			)</code></pre>
+       <p class="explain">
+        Calculated column expression extracted from the semantic model.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <h2 class="section-title">
+    Page DAX library
+   </h2>
+   
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales 25th Percentile
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales 25th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.25
+			)</code></pre>
+    <p class="explain">
+     Sales Amount value at the inclusive 25th percentile.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Median Sales Record Value
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Median Sales Record Value =
+MEDIAN(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Median Sales Amount across sales rows.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Amount Standard Deviation
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Amount Standard Deviation =
+STDEV.S(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Sample standard deviation of Sales Amount, describing dispersion around the mean.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Average Sales Record Value
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Average Sales Record Value =
+AVERAGE(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Arithmetic mean of Sales Amount at the sales-row level.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales 75th Percentile
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales 75th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.75
+			)</code></pre>
+    <p class="explain">
+     Sales Amount value at the inclusive 75th percentile.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales Amount Variance
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Amount Variance =
+VAR.S(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Sample variance of Sales Amount, the squared measure of dispersion.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Maximum Sales Record
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Maximum Sales Record =
+MAX(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Largest Sales Amount value in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Minimum Sales Record
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Minimum Sales Record =
+MIN(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Smallest Sales Amount value in the current context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales 90th Percentile
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales 90th Percentile =
+PERCENTILEX.INC(
+			    Sales,
+			    Sales[Sales Amount],
+			    0.90
+			)</code></pre>
+    <p class="explain">
+     Sales Amount value at the inclusive 90th percentile.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Sales.Sales Amount (bins)
+     </strong>
+     <span>
+      Calculated column
+     </span>
+    </summary>
+    <pre class="dax"><code>Sales Amount (bins) =
+IF(
+				ISBLANK('Sales'[Sales Amount]),
+				BLANK(),
+				IF(
+					'Sales'[Sales Amount] &gt;= 0,
+					ROUNDDOWN('Sales'[Sales Amount] / 50, 0) * 50,
+					ROUNDUP('Sales'[Sales Amount] / 50, 0) * 50
+				)
+			)</code></pre>
+    <p class="explain">
+     Calculated column expression from the semantic model.
+    </p>
+   </details>
+   <div class="callout">
+    
+   </div>
+   <div style="margin-top:24px">
+    <a class="btn secondary" href="inventory-analytics.html">
+     ← Previous
+    </a>
+    <a class="btn" href="sales-forecasting.html">
+     Next walkthrough →
+    </a>
+   </div>
+   
+  </main>
+ </body>
+</html>

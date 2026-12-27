@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="DAX and visual construction walkthrough for Executive Overview" name="description"/>
+  <title>
+   Executive Overview | Retail Intelligence
+  </title>
+  <link href="assets/styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <aside class="sidebar">
+   <div class="brand">
+    <div class="brand-mark">
+     R
+    </div>
+    <div>
+     <strong>
+      Retail Intelligence
+     </strong>
+     <small>
+      POWER BI PORTFOLIO
+     </small>
+    </div>
+   </div>
+   <nav class="nav">
+    <div class="nav-label">
+     PROJECT
+    </div>
+    <a class="" href="index.html">
+     <span class="ico">
+      ⌂
+     </span>
+     Overview
+    </a>
+    <a class="" href="problem.html">
+     <span class="ico">
+      ◈
+     </span>
+     Business problem
+    </a>
+    <a class="" href="report.html">
+     <span class="ico">
+      ▤
+     </span>
+     Full report PDF
+    </a>
+    <a class="" href="architecture.html">
+     <span class="ico">
+      ⌘
+     </span>
+     Data architecture
+    </a>
+    <a class="" href="analytics.html">
+     <span class="ico">
+      ⌁
+     </span>
+     Analytics inventory
+    </a>
+    <a class="" href="technical.html">
+     <span class="ico">
+      ⌗
+     </span>
+     DAX library
+    </a>
+    <div class="nav-label">
+     REPORT WALKTHROUGHS · 9 PAGES
+    </div>
+    <a class="page-link active" href="executive-overview.html">
+     ↳ Executive Overview
+    </a>
+    <a class="page-link" href="product-analytics.html">
+     ↳ Product Analytics
+    </a>
+    <a class="page-link" href="store-performance.html">
+     ↳ Store Performance
+    </a>
+    <a class="page-link" href="supplier-performance.html">
+     ↳ Supplier Performance
+    </a>
+    <a class="page-link" href="profitability-analytics.html">
+     ↳ Profitability Analytics
+    </a>
+    <a class="page-link" href="returns-analysis.html">
+     ↳ Returns Analysis
+    </a>
+    <a class="page-link" href="inventory-analytics.html">
+     ↳ Inventory Analytics
+    </a>
+    <a class="page-link" href="statistical-analysis.html">
+     ↳ Statistical Analysis
+    </a>
+    <a class="page-link" href="sales-forecasting.html">
+     ↳ Sales Forecasting
+    </a>
+   </nav>
+  </aside>
+  <main class="main">
+  
+   <section class="hero">
+    
+    <h1>
+     Executive Overview
+    </h1>
+    <p>
+     This walkthrough documents the actual report page, its 12 visuals, the field wells stored in the PBIP definition, and the DAX measures or calculated columns used by those visuals.
+    </p>
+    <div class="hero-meta">
+     <span class="chip">
+      12 visuals
+     </span>
+     <span class="chip">
+      8 DAX measures incl. dependencies
+     </span>
+     <span class="chip">
+      PDF page 1 of 9
+     </span>
+    </div>
+   </section>
+   
+   
+   <figure class="image-panel">
+    <a href="assets/report-pages/page-1.png" target="_blank">
+     <img alt="Power BI report page 1: Executive Overview" class="report-shot" loading="lazy" src="assets/report-pages/page-1.png"/>
+    </a>
+    <figcaption class="image-caption">
+     <span>
+      Original Power BI report page · PDF page 1/9
+     </span>
+     <a href="assets/report-pages/page-1.png" target="_blank">
+      Open full-size image ↗
+     </a>
+    </figcaption>
+   </figure>
+   <h2 class="section-title">
+    Visual-by-visual construction
+   </h2>
+   <p class="lead">
+    The visual type, projected fields, field roles and canvas coordinates below are extracted from the PBIP visualContainer definitions. The build instructions translate those field roles into the Power BI Desktop steps.
+   </p>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 01
+     </span>
+     <span class="type-pill">
+      Slicer
+     </span>
+    </div>
+    <h3>
+     Slicer: Store
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Values
+       </span>
+       <code>
+        DimStore.Store
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 28 · Y 20 · W 608 · H 76
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the slicer page and insert a
+        <b>
+         Slicer
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimStore.Store
+        </code>
+        into the
+        <b>
+         Values
+        </b>
+        field well.
+       </li>
+       <li>
+        Keep the slicer connected to the page visuals through the report interaction settings. Selecting a value filters visuals that receive the slicer interaction.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <p class="muted">
+       This visual is a slicer or uses fields without a dedicated DAX measure. Its filter/selection behavior is driven by the assigned model column.
+      </p>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 02
+     </span>
+     <span class="type-pill">
+      Slicer
+     </span>
+    </div>
+    <h3>
+     Slicer: Product Category
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Values
+       </span>
+       <code>
+        DimProduct.Product Category
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 656 · Y 20 · W 608 · H 76
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the slicer page and insert a
+        <b>
+         Slicer
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Category
+        </code>
+        into the
+        <b>
+         Values
+        </b>
+        field well.
+       </li>
+       <li>
+        Keep the slicer connected to the page visuals through the report interaction settings. Selecting a value filters visuals that receive the slicer interaction.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <p class="muted">
+       This visual is a slicer or uses fields without a dedicated DAX measure. Its filter/selection behavior is driven by the assigned model column.
+      </p>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 03
+     </span>
+     <span class="type-pill">
+      Slicer
+     </span>
+    </div>
+    <h3>
+     Slicer: Year
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Values
+       </span>
+       <code>
+        DimDate.Year
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1284 · Y 20 · W 608 · H 76
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the slicer page and insert a
+        <b>
+         Slicer
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimDate.Year
+        </code>
+        into the
+        <b>
+         Values
+        </b>
+        field well.
+       </li>
+       <li>
+        Keep the slicer connected to the page visuals through the report interaction settings. Selecting a value filters visuals that receive the slicer interaction.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <p class="muted">
+       This visual is a slicer or uses fields without a dedicated DAX measure. Its filter/selection behavior is driven by the assigned model column.
+      </p>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 04
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Total Transactions
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Total Transactions
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 27.7165 · Y 115.906 · W 304.882 · H 115.906
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Total Transactions
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Total Transactions
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Total Transactions =
+SUM(Sales[Number of Transactions])</code></pre>
+       <p class="explain">
+        Sum of the source transaction-count field, rather than a distinct count of a transaction ID.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 05
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Total Units Sold
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Total Units Sold
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 332.598 · Y 115.906 · W 322.52 · H 115.906
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Total Units Sold
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Total Units Sold
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Total Units Sold =
+SUM(Sales[Qty Sold])</code></pre>
+       <p class="explain">
+        Total quantity recorded as sold.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 06
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Gross Margin %
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Gross Margin %
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 655.118 · Y 115.906 · W 314.961 · H 115.906
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Gross Margin %
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Net Sales
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Total sales value in the current filter context. It is the base sales measure used throughout the report.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Total COGS
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Total COGS =
+SUM(Sales[Cogs])</code></pre>
+       <p class="explain">
+        Total cost of goods sold associated with the sales rows in the current filter context.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Gross Profit
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Gross Profit =
+[Net Sales] - [Total COGS]</code></pre>
+       <p class="explain">
+        Sales value remaining after subtracting cost of goods sold. This is a gross trading contribution, not net profit after operating expenses.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Gross Margin %
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Gross Margin % =
+DIVIDE(
+			    [Gross Profit],
+			    [Net Sales],
+			    0
+			)</code></pre>
+       <p class="explain">
+        Gross profit expressed as a proportion of net sales.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 07
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Net Sales
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Net Sales
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 970.079 · Y 115.906 · W 314.961 · H 115.906
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Net Sales
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Net Sales
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Total sales value in the current filter context. It is the base sales measure used throughout the report.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 08
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Return Rate %
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Return Rate %
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1285.04 · Y 115.906 · W 302.362 · H 115.906
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Return Rate %
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Transactions
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+       <p class="explain">
+        Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Return Rate %
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Return Rate % =
+DIVIDE(
+			    [Return Transactions],
+			    COUNTROWS(Sales),
+			    0
+			)</code></pre>
+       <p class="explain">
+        Return rows divided by all sales rows in the current context. This is row-based, not a distinct transaction-ID rate.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 09
+     </span>
+     <span class="type-pill">
+      Card
+     </span>
+    </div>
+    <h3>
+     Card: Gross Profit
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        Data / callout value
+       </span>
+       <code>
+        Sales.Gross Profit
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 1587.4 · Y 115.906 · W 304.882 · H 115.906
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the card page and insert a
+        <b>
+         Card
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Gross Profit
+        </code>
+        into the
+        <b>
+         Data / callout value
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the assigned measure in the card data well. Format the callout value and category label to suit the metric.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Net Sales
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Total sales value in the current filter context. It is the base sales measure used throughout the report.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Total COGS
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Total COGS =
+SUM(Sales[Cogs])</code></pre>
+       <p class="explain">
+        Total cost of goods sold associated with the sales rows in the current filter context.
+       </p>
+      </details>
+      <details class="formula">
+       <summary>
+        <strong>
+         Gross Profit
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Gross Profit =
+[Net Sales] - [Total COGS]</code></pre>
+       <p class="explain">
+        Sales value remaining after subtracting cost of goods sold. This is a gross trading contribution, not net profit after operating expenses.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 10
+     </span>
+     <span class="type-pill">
+      Line chart
+     </span>
+    </div>
+    <h3>
+     Line chart: Year Month, Net Sales
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimDate.Year Month
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sales.Net Sales
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 27.7165 · Y 267.087 · W 1864.57 · H 410.709
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the line chart page and insert a
+        <b>
+         Line chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimDate.Year Month
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Net Sales
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Net Sales
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Total sales value in the current filter context. It is the base sales measure used throughout the report.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 11
+     </span>
+     <span class="type-pill">
+      Clustered bar chart
+     </span>
+    </div>
+    <h3>
+     Clustered bar chart: Store, Net Sales
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimStore.Store
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sales.Net Sales
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 27.7165 · Y 702.992 · W 922.205 · H 350.236
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered bar chart page and insert a
+        <b>
+         Clustered bar chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimStore.Store
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Net Sales
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Net Sales
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Total sales value in the current filter context. It is the base sales measure used throughout the report.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <article class="visual-card">
+    <div class="visual-head">
+     <span class="visual-index">
+      VISUAL 12
+     </span>
+     <span class="type-pill">
+      Clustered bar chart
+     </span>
+    </div>
+    <h3>
+     Clustered bar chart: Product Category, Net Sales
+    </h3>
+    <div class="visual-grid">
+     <section>
+      <h4>
+       Field wells from the PBIP definition
+      </h4>
+      <div class="well">
+       <span>
+        X-axis / category
+       </span>
+       <code>
+        DimProduct.Product Category
+       </code>
+      </div>
+      <div class="well">
+       <span>
+        Y-axis / values
+       </span>
+       <code>
+        Sales.Net Sales
+       </code>
+      </div>
+      <p class="geometry">
+       Report canvas position: X 975.118 · Y 702.992 · W 922.205 · H 350.236
+      </p>
+      <h4>
+       How it was built in Power BI
+      </h4>
+      <ol class="steps">
+       <li>
+        Select a blank area on the clustered bar chart page and insert a
+        <b>
+         Clustered bar chart
+        </b>
+        visual from the Visualizations pane.
+       </li>
+       <li>
+        Drag
+        <code>
+         DimProduct.Product Category
+        </code>
+        into the
+        <b>
+         X-axis / category
+        </b>
+        field well.
+       </li>
+       <li>
+        Drag
+        <code>
+         Sales.Net Sales
+        </code>
+        into the
+        <b>
+         Y-axis / values
+        </b>
+        field well.
+       </li>
+       <li>
+        Use the category field as the horizontal grouping and the numeric measure as the value axis. Sort and format the chart for legibility.
+       </li>
+      </ol>
+     </section>
+     <section>
+      <h4>
+       Calculation behind this visual
+      </h4>
+      <details class="formula">
+       <summary>
+        <strong>
+         Net Sales
+        </strong>
+        <span>
+         Sales measure
+        </span>
+       </summary>
+       <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+       <p class="explain">
+        Total sales value in the current filter context. It is the base sales measure used throughout the report.
+       </p>
+      </details>
+     </section>
+    </div>
+   </article>
+   <h2 class="section-title">
+    Page DAX library
+   </h2>
+   
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Transactions
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Transactions =
+SUM(Sales[Number of Transactions])</code></pre>
+    <p class="explain">
+     Sum of the source transaction-count field, rather than a distinct count of a transaction ID.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total Units Sold
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Total Units Sold =
+SUM(Sales[Qty Sold])</code></pre>
+    <p class="explain">
+     Total quantity recorded as sold.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Net Sales
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Net Sales =
+SUM(Sales[Sales Amount])</code></pre>
+    <p class="explain">
+     Total sales value in the current filter context. It is the base sales measure used throughout the report.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Total COGS
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Total COGS =
+SUM(Sales[Cogs])</code></pre>
+    <p class="explain">
+     Total cost of goods sold associated with the sales rows in the current filter context.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Gross Profit
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Gross Profit =
+[Net Sales] - [Total COGS]</code></pre>
+    <p class="explain">
+     Sales value remaining after subtracting cost of goods sold. This is a gross trading contribution, not net profit after operating expenses.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Gross Margin %
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Gross Margin % =
+DIVIDE(
+			    [Gross Profit],
+			    [Net Sales],
+			    0
+			)</code></pre>
+    <p class="explain">
+     Gross profit expressed as a proportion of net sales.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Transactions
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Transactions =
+CALCULATE(
+			    COUNTROWS(Sales),
+			    Sales[Is Return] = 1
+			)</code></pre>
+    <p class="explain">
+     Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.
+    </p>
+   </details>
+   <details class="formula">
+    <summary>
+     <strong>
+      Return Rate %
+     </strong>
+     <span>
+      Sales measure
+     </span>
+    </summary>
+    <pre class="dax"><code>Return Rate % =
+DIVIDE(
+			    [Return Transactions],
+			    COUNTROWS(Sales),
+			    0
+			)</code></pre>
+    <p class="explain">
+     Return rows divided by all sales rows in the current context. This is row-based, not a distinct transaction-ID rate.
+    </p>
+   </details>
+   <div class="callout">
+    
+   <div style="margin-top:24px">
+    <a class="btn secondary" href="index.html">
+     ← Previous
+    </a>
+    <a class="btn" href="product-analytics.html">
+     Next walkthrough →
+    </a>
+   </div>
+   
+  </main>
+ </body>
+</html>
