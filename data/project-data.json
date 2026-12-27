@@ -1,0 +1,1991 @@
+{
+  "model": {
+    "compatibility": "Power BI project (PBIP) with TMDL semantic model",
+    "tables": 6,
+    "columns": 55,
+    "measures": 77,
+    "activeMeasures": 73,
+    "blankMeasures": [
+      "Measure",
+      "Measure 2",
+      "Measure 3",
+      "Measure 4"
+    ],
+    "pages": 9,
+    "visuals": 71,
+    "relationships": [
+      {
+        "from": "Inventory.'End Date'",
+        "to": "LocalDateTable_eb98b04a-17bc-406f-a549-15cc2a609a8b.Date"
+      },
+      {
+        "from": "Sales.Supplier",
+        "to": "DimSupplier.Supplier"
+      },
+      {
+        "from": "Inventory.Supplier",
+        "to": "DimSupplier.Supplier"
+      },
+      {
+        "from": "Sales.'Product No'",
+        "to": "DimProduct.'Product No'"
+      },
+      {
+        "from": "Inventory.'Product No'",
+        "to": "DimProduct.'Product No'"
+      },
+      {
+        "from": "Sales.Store",
+        "to": "DimStore.Store"
+      },
+      {
+        "from": "Inventory.Store",
+        "to": "DimStore.Store"
+      },
+      {
+        "from": "Sales.'Transaction Date'",
+        "to": "DimDate.Date"
+      },
+      {
+        "from": "Inventory.'Start Date'",
+        "to": "DimDate.Date"
+      }
+    ]
+  },
+  "tables": [
+    {
+      "name": "DimDate",
+      "columns": [
+        {
+          "name": "Date",
+          "dataType": "dateTime",
+          "description": "Calendar date key used to analyse sales and inventory over time.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Year",
+          "dataType": "int64",
+          "description": "Calendar year of the date.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Quarter",
+          "dataType": "string",
+          "description": "Calendar quarter label.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Month Number",
+          "dataType": "int64",
+          "description": "Numeric month index used for chronological ordering.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Month Name",
+          "dataType": "string",
+          "description": "Readable month name, sorted by Month Number.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Year Month",
+          "dataType": "string",
+          "description": "Year-and-month label, sorted by Year Month Sort.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Day",
+          "dataType": "int64",
+          "description": "Day number within the month.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Weekday",
+          "dataType": "string",
+          "description": "Name or label of the day of the week.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Year Month Sort",
+          "dataType": "calculated DAX",
+          "description": "Calculated YYYYMM numeric sort key: year multiplied by 100 plus month number.",
+          "calculated": true,
+          "expression": "YEAR(DimDate[Date]) * 100 +\n\t\t\tMONTH(DimDate[Date])"
+        }
+      ],
+      "columnCount": 9,
+      "measureCount": 0
+    },
+    {
+      "name": "DimProduct",
+      "columns": [
+        {
+          "name": "Product Description",
+          "dataType": "string",
+          "description": "Product description used in the product dimension.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product No",
+          "dataType": "string",
+          "description": "Unique product identifier used to connect sales and inventory facts.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Division",
+          "dataType": "string",
+          "description": "Highest-level product grouping.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Category",
+          "dataType": "string",
+          "description": "Product category used for grouping and comparison.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Subcategory",
+          "dataType": "string",
+          "description": "Subcategory within a product category.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Segment",
+          "dataType": "string",
+          "description": "More granular product segment.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product ABC Class",
+          "dataType": "calculated DAX",
+          "description": "Calculated product-level ABC class. For each product, the expression accumulates sales for products with sales greater than or equal to that product, divides by total product sales, then assigns A up to 80%, B up to 95%, and C thereafter. This is a calculated column, not a slicer-responsive measure.",
+          "calculated": true,
+          "expression": "VAR CurrentProduct =\n\t\t\t    DimProduct[Product No]\n\t\t\t\n\t\t\tVAR ProductSalesTable =\n\t\t\t    ADDCOLUMNS(\n\t\t\t        ALL(DimProduct),\n\t\t\t        \"@ProductSales\",\n\t\t\t            VAR ThisProduct =\n\t\t\t                DimProduct[Product No]\n\t\t\t            RETURN\n\t\t\t                CALCULATE(\n\t\t\t                    [Net Sales],\n\t\t\t                    REMOVEFILTERS(DimProduct),\n\t\t\t                    TREATAS(\n\t\t\t                        {ThisProduct},\n\t\t\t                        DimProduct[Product No]\n\t\t\t                    )\n\t\t\t                )\n\t\t\t    )\n\t\t\t\n\t\t\tVAR CurrentProductSales =\n\t\t\t    MAXX(\n\t\t\t        FILTER(\n\t\t\t            ProductSalesTable,\n\t\t\t            DimProduct[Product No] = CurrentProduct\n\t\t\t        ),\n\t\t\t        [@ProductSales]\n\t\t\t    )\n\t\t\t\n\t\t\tVAR TotalProductSales =\n\t\t\t    SUMX(\n\t\t\t        ProductSalesTable,\n\t\t\t        [@ProductSales]\n\t\t\t    )\n\t\t\t\n\t\t\tVAR CumulativeSales =\n\t\t\t    SUMX(\n\t\t\t        FILTER(\n\t\t\t            ProductSalesTable,\n\t\t\t            [@ProductSales] >= CurrentProductSales\n\t\t\t        ),\n\t\t\t        [@ProductSales]\n\t\t\t    )\n\t\t\t\n\t\t\tVAR CumulativePercentage =\n\t\t\t    DIVIDE(\n\t\t\t        CumulativeSales,\n\t\t\t        TotalProductSales,\n\t\t\t        0\n\t\t\t    )\n\t\t\t\n\t\t\tRETURN\n\t\t\t    IF(\n\t\t\t        ISBLANK(CurrentProductSales),\n\t\t\t        BLANK(),\n\t\t\t        SWITCH(\n\t\t\t            TRUE(),\n\t\t\t            CumulativePercentage <= 0.80, \"A\",\n\t\t\t            CumulativePercentage <= 0.95, \"B\",\n\t\t\t            \"C\"\n\t\t\t        )\n\t\t\t    )"
+        },
+        {
+          "name": "Product Display Name",
+          "dataType": "calculated DAX",
+          "description": "Calculated label: trims Product Description and appends the last six characters of Product No in parentheses. This retains the description while adding a compact identifier.",
+          "calculated": true,
+          "expression": "VAR _Description =\n\t\t\t    TRIM(DimProduct[Product Description])\n\t\t\tVAR _ProductCode =\n\t\t\t    RIGHT(DimProduct[Product No], 6)\n\t\t\tRETURN\n\t\t\t    _Description & \" (\" & _ProductCode & \")\""
+        }
+      ],
+      "columnCount": 8,
+      "measureCount": 11
+    },
+    {
+      "name": "DimStore",
+      "columns": [
+        {
+          "name": "Store",
+          "dataType": "string",
+          "description": "Distinct store lookup used to filter and compare sales and inventory by store.",
+          "calculated": false,
+          "expression": ""
+        }
+      ],
+      "columnCount": 1,
+      "measureCount": 4
+    },
+    {
+      "name": "DimSupplier",
+      "columns": [
+        {
+          "name": "Supplier",
+          "dataType": "string",
+          "description": "Distinct supplier lookup used to filter and compare sales and inventory by supplier.",
+          "calculated": false,
+          "expression": ""
+        }
+      ],
+      "columnCount": 1,
+      "measureCount": 4
+    },
+    {
+      "name": "Inventory",
+      "columns": [
+        {
+          "name": "Start Date",
+          "dataType": "dateTime",
+          "description": "Effective start date for the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "End Date",
+          "dataType": "dateTime",
+          "description": "Effective end date for the inventory record. The model treats 31 December 9999 as the open-ended current-record marker.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Stock Status",
+          "dataType": "string",
+          "description": "Source status classification for the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Supplier",
+          "dataType": "string",
+          "description": "Supplier associated with the stocked product; links to DimSupplier.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product No",
+          "dataType": "string",
+          "description": "Product identifier; links to DimProduct.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Description",
+          "dataType": "string",
+          "description": "Product description carried on the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Division",
+          "dataType": "string",
+          "description": "Product division carried on the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Category",
+          "dataType": "string",
+          "description": "Product category carried on the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Subcategory",
+          "dataType": "string",
+          "description": "Product subcategory carried on the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Segment",
+          "dataType": "string",
+          "description": "Product segment carried on the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Store",
+          "dataType": "string",
+          "description": "Store holding the inventory; links to DimStore.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Store Type",
+          "dataType": "string",
+          "description": "Classification of the store holding the stock.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Sales Channel",
+          "dataType": "string",
+          "description": "Sales channel associated with the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Qty on hand",
+          "dataType": "int64",
+          "description": "Quantity of stock recorded as on hand. Negative and zero values are explicitly monitored.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Stocks Selling Amount",
+          "dataType": "double",
+          "description": "Total selling value associated with the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Cost of Stocks",
+          "dataType": "double",
+          "description": "Total cost value associated with the inventory record.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Stock Unit Selling Price",
+          "dataType": "double",
+          "description": "Selling price per stock unit.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Stock Unit Cost Price",
+          "dataType": "double",
+          "description": "Cost per stock unit.",
+          "calculated": false,
+          "expression": ""
+        }
+      ],
+      "columnCount": 18,
+      "measureCount": 16
+    },
+    {
+      "name": "Sales",
+      "columns": [
+        {
+          "name": "Transaction Date",
+          "dataType": "dateTime",
+          "description": "Date on which the sales transaction was recorded; links sales activity to the calendar dimension.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Sales Type",
+          "dataType": "string",
+          "description": "Classification of the sale transaction, as supplied in the source data.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Is Return",
+          "dataType": "int64",
+          "description": "Return indicator. The model filters rows where this value equals 1 to identify returns.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Reason of Return",
+          "dataType": "string",
+          "description": "Recorded reason associated with a returned sale.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Supplier",
+          "dataType": "string",
+          "description": "Supplier associated with the sold product; links to DimSupplier.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product No",
+          "dataType": "string",
+          "description": "Product identifier; links the transaction to DimProduct.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Description",
+          "dataType": "string",
+          "description": "Source product description recorded on the sales row.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Division",
+          "dataType": "string",
+          "description": "Highest-level product grouping carried in the transaction data.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Category",
+          "dataType": "string",
+          "description": "Product category used for category-level sales and return analysis.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Subcategory",
+          "dataType": "string",
+          "description": "More detailed product grouping beneath category.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Product Segment",
+          "dataType": "string",
+          "description": "Product segment classification carried in the transaction data.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Store",
+          "dataType": "string",
+          "description": "Store associated with the transaction; links to DimStore.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Sales Channel",
+          "dataType": "string",
+          "description": "Channel through which the sale was made.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Qty Sold",
+          "dataType": "int64",
+          "description": "Quantity recorded as sold on the sales row.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Sales Amount",
+          "dataType": "double",
+          "description": "Sales value recorded for the row. Used as the basis of Net Sales.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Cogs",
+          "dataType": "double",
+          "description": "Cost of goods sold recorded for the row.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Number of Transactions",
+          "dataType": "int64",
+          "description": "Transaction-count field supplied by the source; summed by the Total Transactions measure.",
+          "calculated": false,
+          "expression": ""
+        },
+        {
+          "name": "Sales Amount (bins)",
+          "dataType": "calculated DAX",
+          "description": "Calculated grouping/bin field used to distribute sales amounts into intervals for the statistical histogram.",
+          "calculated": true,
+          "expression": "IF(\n\t\t\t\tISBLANK('Sales'[Sales Amount]),\n\t\t\t\tBLANK(),\n\t\t\t\tIF(\n\t\t\t\t\t'Sales'[Sales Amount] >= 0,\n\t\t\t\t\tROUNDDOWN('Sales'[Sales Amount] / 50, 0) * 50,\n\t\t\t\t\tROUNDUP('Sales'[Sales Amount] / 50, 0) * 50\n\t\t\t\t)\n\t\t\t)"
+        }
+      ],
+      "columnCount": 18,
+      "measureCount": 42
+    }
+  ],
+  "measures": [
+    {
+      "table": "DimProduct",
+      "name": "Product Sales Rank",
+      "dax": "RANKX(\n\t\t\t    ALLSELECTED(DimProduct[Product No]),\n\t\t\t    [Net Sales],\n\t\t\t    ,\n\t\t\t    DESC,\n\t\t\t    DENSE\n\t\t\t)",
+      "description": "Dense descending rank of products by net sales within the selected product set.",
+      "math": "Dense rank by Net Sales, descending",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Bottom Product Rank",
+      "dax": "RANKX(\n\t\t\t    ALLSELECTED(DimProduct[Product No]),\n\t\t\t    [Net Sales],\n\t\t\t    ,\n\t\t\t    ASC,\n\t\t\t    DENSE\n\t\t\t)",
+      "description": "Dense ascending rank of products by net sales within the selected product set.",
+      "math": "Dense rank by Net Sales, ascending",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Top 10 Product Flag",
+      "dax": "IF(\n\t\t\t    [Product Sales Rank] <= 10,\n\t\t\t    1,\n\t\t\t    0\n\t\t\t)",
+      "description": "Returns 1 when a product’s sales rank is 10 or better, otherwise 0.",
+      "math": "1 if Product Sales Rank ≤ 10, else 0",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Bottom 10 Product Flag",
+      "dax": "IF(\n\t\t\t    [Bottom Product Rank] <= 10,\n\t\t\t    1,\n\t\t\t    0\n\t\t\t)",
+      "description": "Returns 1 when a product’s ascending sales rank is 10 or better, otherwise 0.",
+      "math": "1 if Bottom Product Rank ≤ 10, else 0",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Product Units Rank",
+      "dax": "RANKX(\n\t\t\t    ALLSELECTED(DimProduct[Product No]),\n\t\t\t    [Total Units Sold],\n\t\t\t    ,\n\t\t\t    DESC,\n\t\t\t    DENSE\n\t\t\t)",
+      "description": "Dense descending rank of products by units sold within the selected product set.",
+      "math": "Dense rank by Total Units Sold, descending",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Category Sales Rank",
+      "dax": "RANKX(\n\t\t\t    ALLSELECTED(DimProduct[Product Category]),\n\t\t\t    [Net Sales],\n\t\t\t    ,\n\t\t\t    DESC,\n\t\t\t    DENSE\n\t\t\t)",
+      "description": "Dense descending rank of product categories by net sales within the selected category set.",
+      "math": "Dense rank by category Net Sales, descending",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Category Contribution %",
+      "dax": "DIVIDE(\n\t\t\t    [Net Sales],\n\t\t\t    CALCULATE(\n\t\t\t        [Net Sales],\n\t\t\t        ALLSELECTED(DimProduct[Product Category])\n\t\t\t    ),\n\t\t\t    0\n\t\t\t)",
+      "description": "Category net sales divided by total net sales across the selected categories.",
+      "math": "Category Net Sales ÷ selected category Net Sales total",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Average Sales per Product",
+      "dax": "AVERAGEX(\n\t\t\t    VALUES(DimProduct[Product No]),\n\t\t\t    [Net Sales]\n\t\t\t)",
+      "description": "Average net sales across products visible in the current context.",
+      "math": "Mean(Net Sales by visible product)",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Average Units per Product",
+      "dax": "AVERAGEX(\n\t\t\t    VALUES(DimProduct[Product No]),\n\t\t\t    [Total Units Sold]\n\t\t\t)",
+      "description": "Average units sold across products visible in the current context.",
+      "math": "Mean(Units Sold by visible product)",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Product Cumulative Sales %",
+      "dax": "VAR CurrentRank =\n\t\t\t    [Product Sales Rank]\n\t\t\t\n\t\t\tVAR RankedProducts =\n\t\t\t    FILTER(\n\t\t\t        ALLSELECTED(DimProduct[Product No]),\n\t\t\t        CALCULATE([Product Sales Rank]) <= CurrentRank\n\t\t\t    )\n\t\t\t\n\t\t\tVAR CumulativeSales =\n\t\t\t    SUMX(\n\t\t\t        RankedProducts,\n\t\t\t        CALCULATE([Net Sales])\n\t\t\t    )\n\t\t\t\n\t\t\tVAR TotalSelectedSales =\n\t\t\t    CALCULATE(\n\t\t\t        [Net Sales],\n\t\t\t        ALLSELECTED(DimProduct[Product No])\n\t\t\t    )\n\t\t\t\n\t\t\tRETURN\n\t\t\t    DIVIDE(\n\t\t\t        CumulativeSales,\n\t\t\t        TotalSelectedSales,\n\t\t\t        0\n\t\t\t    )",
+      "description": "Cumulative product sales through the current product’s sales rank, divided by total selected product sales.",
+      "math": "Cumulative Net Sales through product rank ÷ selected product Net Sales",
+      "hasFormula": true
+    },
+    {
+      "table": "DimProduct",
+      "name": "Product ABC Classification",
+      "dax": "VAR Contribution =\n\t\t\t    [Product Cumulative Sales %]\n\t\t\t\n\t\t\tRETURN\n\t\t\t    SWITCH(\n\t\t\t        TRUE(),\n\t\t\t        ISBLANK([Net Sales]), BLANK(),\n\t\t\t        Contribution <= 0.80, \"A\",\n\t\t\t        Contribution <= 0.95, \"B\",\n\t\t\t        \"C\"\n\t\t\t    )",
+      "description": "Dynamic ABC label based on cumulative sales contribution: A through 80%, B through 95%, then C.",
+      "math": "A: cumulative ≤ 80%; B: ≤ 95%; C: > 95%",
+      "hasFormula": true
+    },
+    {
+      "table": "DimStore",
+      "name": "Store Sales Rank",
+      "dax": "RANKX(\n\t\t\t    ALLSELECTED(DimStore[Store]),\n\t\t\t    [Net Sales],\n\t\t\t    ,\n\t\t\t    DESC,\n\t\t\t    DENSE\n\t\t\t)",
+      "description": "Dense descending rank of stores by net sales in the selected store set.",
+      "math": "Dense rank by store Net Sales, descending",
+      "hasFormula": true
+    },
+    {
+      "table": "DimStore",
+      "name": "Store Contribution %",
+      "dax": "DIVIDE(\n\t\t\t    [Net Sales],\n\t\t\t    CALCULATE(\n\t\t\t        [Net Sales],\n\t\t\t        ALLSELECTED(DimStore[Store])\n\t\t\t    ),\n\t\t\t    0\n\t\t\t)",
+      "description": "Store net sales divided by total net sales across selected stores.",
+      "math": "Store Net Sales ÷ selected store Net Sales total",
+      "hasFormula": true
+    },
+    {
+      "table": "DimStore",
+      "name": "Average Sales per Store",
+      "dax": "AVERAGEX(\n\t\t\t    VALUES(DimStore[Store]),\n\t\t\t    [Net Sales]\n\t\t\t)",
+      "description": "Average net sales across stores visible in the current context.",
+      "math": "Mean(Net Sales by visible store)",
+      "hasFormula": true
+    },
+    {
+      "table": "DimStore",
+      "name": "Total Stores",
+      "dax": "DISTINCTCOUNT(DimStore[Store])",
+      "description": "Distinct count of stores in the current context.",
+      "math": "Distinct count(Store)",
+      "hasFormula": true
+    },
+    {
+      "table": "DimSupplier",
+      "name": "Average Sales per Supplier",
+      "dax": "AVERAGEX(\n\t\t\t    VALUES(DimSupplier[Supplier]),\n\t\t\t    [Net Sales]\n\t\t\t)",
+      "description": "Average net sales across suppliers visible in the current context.",
+      "math": "Mean(Net Sales by visible supplier)",
+      "hasFormula": true
+    },
+    {
+      "table": "DimSupplier",
+      "name": "Total Suppliers",
+      "dax": "DISTINCTCOUNT(DimSupplier[Supplier])",
+      "description": "Distinct count of suppliers in the current context.",
+      "math": "Distinct count(Supplier)",
+      "hasFormula": true
+    },
+    {
+      "table": "DimSupplier",
+      "name": "Supplier Sales Rank",
+      "dax": "RANKX(\n\t\t\t    ALLSELECTED(DimSupplier[Supplier]),\n\t\t\t    [Net Sales],\n\t\t\t    ,\n\t\t\t    DESC,\n\t\t\t    DENSE\n\t\t\t)",
+      "description": "Dense descending rank of suppliers by net sales in the selected supplier set.",
+      "math": "Dense rank by supplier Net Sales, descending",
+      "hasFormula": true
+    },
+    {
+      "table": "DimSupplier",
+      "name": "Supplier Contribution %",
+      "dax": "DIVIDE(\n\t\t\t    [Net Sales],\n\t\t\t    CALCULATE(\n\t\t\t        [Net Sales],\n\t\t\t        ALLSELECTED(DimSupplier[Supplier])\n\t\t\t    ),\n\t\t\t    0\n\t\t\t)",
+      "description": "Supplier net sales divided by total net sales across selected suppliers.",
+      "math": "Supplier Net Sales ÷ selected supplier Net Sales total",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Total Inventory Records",
+      "dax": "COUNTROWS(Inventory)",
+      "description": "Number of rows in the Inventory table under the current filter context.",
+      "math": "Count of Inventory rows",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Negative Stock Records",
+      "dax": "CALCULATE(\n\t\t\t    COUNTROWS(Inventory),\n\t\t\t    Inventory[Qty on hand] < 0\n\t\t\t)",
+      "description": "Number of inventory rows with quantity on hand below zero.",
+      "math": "Count(Qty on hand < 0)",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Stock Selling Value",
+      "dax": "SUM(Inventory[Stocks Selling Amount])",
+      "description": "Sum of inventory selling value across the current inventory context.",
+      "math": "Σ Inventory[Stocks Selling Amount]",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Stock Cost Value",
+      "dax": "SUM(Inventory[Cost of Stocks])",
+      "description": "Sum of inventory cost value across the current inventory context.",
+      "math": "Σ Inventory[Cost of Stocks]",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Zero Stock Records",
+      "dax": "CALCULATE(\n\t\t\t    COUNTROWS(Inventory),\n\t\t\t    Inventory[Qty on hand] = 0\n\t\t\t)",
+      "description": "Number of inventory rows with quantity on hand equal to zero.",
+      "math": "Count(Qty on hand = 0)",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Inventory Records",
+      "dax": "CALCULATE(\n\t\t\t    COUNTROWS(Inventory),\n\t\t\t    Inventory[End Date] = DATE(9999, 12, 31)\n\t\t\t)",
+      "description": "Number of inventory rows whose End Date equals 31 December 9999, the model’s current-record marker.",
+      "math": "Count(End Date = 9999-12-31)",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Stock Quantity",
+      "dax": "CALCULATE(\n\t\t\t    SUM(Inventory[Qty on hand]),\n\t\t\t    Inventory[End Date] = DATE(9999, 12, 31)\n\t\t\t)",
+      "description": "Sum of quantity on hand for current inventory records.",
+      "math": "Σ Qty on hand where End Date = 9999-12-31",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Stock Selling Value",
+      "dax": "CALCULATE(\n\t\t\t    SUM(Inventory[Stocks Selling Amount]),\n\t\t\t    Inventory[End Date] = DATE(9999, 12, 31)\n\t\t\t)",
+      "description": "Sum of selling value for current inventory records.",
+      "math": "Σ Stocks Selling Amount where End Date = 9999-12-31",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Stock Cost Value",
+      "dax": "CALCULATE(\n\t\t\t    SUM(Inventory[Cost of Stocks]),\n\t\t\t    Inventory[End Date] = DATE(9999, 12, 31)\n\t\t\t)",
+      "description": "Sum of cost value for current inventory records.",
+      "math": "Σ Cost of Stocks where End Date = 9999-12-31",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Negative Stock Records",
+      "dax": "CALCULATE(\n\t\t\t    COUNTROWS(Inventory),\n\t\t\t    Inventory[End Date] = DATE(9999, 12, 31),\n\t\t\t    Inventory[Qty on hand] < 0\n\t\t\t)",
+      "description": "Count of current inventory records with negative quantity on hand.",
+      "math": "Count(current records where Qty on hand < 0)",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Zero Stock Records",
+      "dax": "CALCULATE(\n\t\t\t    COUNTROWS(Inventory),\n\t\t\t    Inventory[End Date] = DATE(9999, 12, 31),\n\t\t\t    Inventory[Qty on hand] = 0\n\t\t\t)",
+      "description": "Count of current inventory records with zero quantity on hand.",
+      "math": "Count(current records where Qty on hand = 0)",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Stock Value Difference",
+      "dax": "[Current Stock Selling Value] -\n\t\t\t[Current Stock Cost Value]",
+      "description": "Current stock selling value less current stock cost value. This is a stock valuation spread, not realised sales profit.",
+      "math": "Current Stock Selling Value − Current Stock Cost Value",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Stock Margin %",
+      "dax": "DIVIDE(\n\t\t\t    [Current Stock Value Difference],\n\t\t\t    [Current Stock Selling Value],\n\t\t\t    0\n\t\t\t)",
+      "description": "Current stock value difference divided by current stock selling value.",
+      "math": "Current Stock Value Difference ÷ Current Stock Selling Value",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Negative Stock %",
+      "dax": "DIVIDE(\n\t\t\t    [Current Negative Stock Records],\n\t\t\t    [Current Inventory Records],\n\t\t\t    0\n\t\t\t)",
+      "description": "Current negative-stock records divided by current inventory records.",
+      "math": "Current Negative Stock Records ÷ Current Inventory Records",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Zero Stock %",
+      "dax": "DIVIDE(\n\t\t\t    [Current Zero Stock Records],\n\t\t\t    [Current Inventory Records],\n\t\t\t    0\n\t\t\t)",
+      "description": "Current zero-stock records divided by current inventory records.",
+      "math": "Current Zero Stock Records ÷ Current Inventory Records",
+      "hasFormula": true
+    },
+    {
+      "table": "Inventory",
+      "name": "Current Stock Selling Value per Unit",
+      "dax": "DIVIDE(\n\t\t\t    [Current Stock Selling Value],\n\t\t\t    [Current Stock Quantity],\n\t\t\t    0\n\t\t\t)",
+      "description": "Current stock selling value divided by current stock quantity.",
+      "math": "Current Stock Selling Value ÷ Current Stock Quantity",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Net Sales",
+      "dax": "SUM(Sales[Sales Amount])",
+      "description": "Total sales value in the current filter context. It is the base sales measure used throughout the report.",
+      "math": "Σ Sales[Sales Amount]",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Total COGS",
+      "dax": "SUM(Sales[Cogs])",
+      "description": "Total cost of goods sold associated with the sales rows in the current filter context.",
+      "math": "Σ Sales[Cogs]",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Gross Profit",
+      "dax": "[Net Sales] - [Total COGS]",
+      "description": "Sales value remaining after subtracting cost of goods sold. This is a gross trading contribution, not net profit after operating expenses.",
+      "math": "Net Sales − Total COGS",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Gross Margin %",
+      "dax": "DIVIDE(\n\t\t\t    [Gross Profit],\n\t\t\t    [Net Sales],\n\t\t\t    0\n\t\t\t)",
+      "description": "Gross profit expressed as a proportion of net sales.",
+      "math": "Gross Profit ÷ Net Sales",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Total Units Sold",
+      "dax": "SUM(Sales[Qty Sold])",
+      "description": "Total quantity recorded as sold.",
+      "math": "Σ Sales[Qty Sold]",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Total Transactions",
+      "dax": "SUM(Sales[Number of Transactions])",
+      "description": "Sum of the source transaction-count field, rather than a distinct count of a transaction ID.",
+      "math": "Σ Sales[Number of Transactions]",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Return Transactions",
+      "dax": "CALCULATE(\n\t\t\t    COUNTROWS(Sales),\n\t\t\t    Sales[Is Return] = 1\n\t\t\t)",
+      "description": "Number of sales rows whose Is Return flag equals 1. This is the model’s operational return-row count.",
+      "math": "Count of rows where Is Return = 1",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Return Rate %",
+      "dax": "DIVIDE(\n\t\t\t    [Return Transactions],\n\t\t\t    COUNTROWS(Sales),\n\t\t\t    0\n\t\t\t)",
+      "description": "Return rows divided by all sales rows in the current context. This is row-based, not a distinct transaction-ID rate.",
+      "math": "Return rows ÷ all Sales rows",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Total Sales Records",
+      "dax": "COUNTROWS(Sales)",
+      "description": "Number of rows in the Sales fact table under the current filters.",
+      "math": "Count of Sales rows",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Previous Month Sales",
+      "dax": "CALCULATE(\n\t\t\t    [Net Sales],\n\t\t\t    PREVIOUSMONTH(DimDate[Date])\n\t\t\t)",
+      "description": "Net sales for the previous calendar month using the DimDate calendar context.",
+      "math": "Net Sales over previous calendar month",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "MoM Sales Change",
+      "dax": "[Net Sales] - [Previous Month Sales]",
+      "description": "Absolute difference between current net sales and previous-month sales.",
+      "math": "Current-month Net Sales − Previous Month Sales",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "MoM Growth %",
+      "dax": "DIVIDE(\n\t\t\t    [MoM Sales Change],\n\t\t\t    [Previous Month Sales],\n\t\t\t    0\n\t\t\t)",
+      "description": "Month-over-month sales change expressed as a proportion of previous-month sales.",
+      "math": "MoM Sales Change ÷ Previous Month Sales",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales YTD",
+      "dax": "CALCULATE(\n\t\t\t    [Net Sales],\n\t\t\t    DATESYTD(DimDate[Date])\n\t\t\t)",
+      "description": "Net sales accumulated from the start of the year through the current date context.",
+      "math": "Σ Net Sales from year start to selected date",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales Previous Year",
+      "dax": "VAR _CurrentYear =\n\t\t\t    MAXX(\n\t\t\t        ALLSELECTED(DimDate[Year]),\n\t\t\t        DimDate[Year]\n\t\t\t    )\n\t\t\tVAR _PriorYear =\n\t\t\t    _CurrentYear - 1\n\t\t\tRETURN\n\t\t\t    CALCULATE(\n\t\t\t        [Net Sales],\n\t\t\t        REMOVEFILTERS(DimDate),\n\t\t\t        DimDate[Year] = _PriorYear\n\t\t\t    )",
+      "description": "Net sales for the year immediately preceding the maximum year selected in the current DimDate year selection.",
+      "math": "Net Sales for (maximum selected year − 1)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales Contribution %",
+      "dax": "DIVIDE(\n\t\t\t    [Net Sales],\n\t\t\t    CALCULATE(\n\t\t\t        [Net Sales],\n\t\t\t        ALLSELECTED(DimProduct),\n\t\t\t        ALLSELECTED(DimStore),\n\t\t\t        ALLSELECTED(DimSupplier)\n\t\t\t    ),\n\t\t\t    0\n\t\t\t)",
+      "description": "Current net sales divided by net sales across the selected product, store and supplier context.",
+      "math": "Current Net Sales ÷ selected-scope Net Sales",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Average Transaction Value",
+      "dax": "DIVIDE(\n\t\t\t    [Net Sales],\n\t\t\t    [Total Transactions],\n\t\t\t    0\n\t\t\t)",
+      "description": "Net sales divided by the summed transaction count.",
+      "math": "Net Sales ÷ Total Transactions",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Average Units per Transaction",
+      "dax": "DIVIDE(\n\t\t\t    [Total Units Sold],\n\t\t\t    [Total Transactions],\n\t\t\t    0\n\t\t\t)",
+      "description": "Units sold divided by the summed transaction count.",
+      "math": "Total Units Sold ÷ Total Transactions",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales MTD",
+      "dax": "CALCULATE(\n\t\t\t    [Net Sales],\n\t\t\t    DATESMTD(DimDate[Date])\n\t\t\t)",
+      "description": "Net sales accumulated from the start of the current month through the current date context.",
+      "math": "Σ Net Sales from month start to selected date",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales QTD",
+      "dax": "CALCULATE(\n\t\t\t    [Net Sales],\n\t\t\t    DATESQTD(DimDate[Date])\n\t\t\t)",
+      "description": "Net sales accumulated from the start of the current quarter through the current date context.",
+      "math": "Σ Net Sales from quarter start to selected date",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "YoY Sales Growth %",
+      "dax": "DIVIDE(\n\t\t\t    [Net Sales] - [Sales Previous Year],\n\t\t\t    [Sales Previous Year],\n\t\t\t    0\n\t\t\t)",
+      "description": "Current net sales compared with the Sales Previous Year measure, expressed as a percentage of prior-year sales.",
+      "math": "(Current Net Sales − Sales Previous Year) ÷ Sales Previous Year",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Measure",
+      "dax": "",
+      "description": "Measure in the semantic model; see its DAX expression for the exact calculation.",
+      "math": "See the DAX definition. The expression is evaluated in the active report filter context.",
+      "hasFormula": false
+    },
+    {
+      "table": "Sales",
+      "name": "Measure 2",
+      "dax": "",
+      "description": "Measure in the semantic model; see its DAX expression for the exact calculation.",
+      "math": "See the DAX definition. The expression is evaluated in the active report filter context.",
+      "hasFormula": false
+    },
+    {
+      "table": "Sales",
+      "name": "Measure 3",
+      "dax": "",
+      "description": "Measure in the semantic model; see its DAX expression for the exact calculation.",
+      "math": "See the DAX definition. The expression is evaluated in the active report filter context.",
+      "hasFormula": false
+    },
+    {
+      "table": "Sales",
+      "name": "Measure 4",
+      "dax": "",
+      "description": "Measure in the semantic model; see its DAX expression for the exact calculation.",
+      "math": "See the DAX definition. The expression is evaluated in the active report filter context.",
+      "hasFormula": false
+    },
+    {
+      "table": "Sales",
+      "name": "COGS % of Sales",
+      "dax": "DIVIDE(\n\t\t\t    [Total COGS],\n\t\t\t    [Net Sales],\n\t\t\t    0\n\t\t\t)",
+      "description": "Cost of goods sold as a proportion of net sales.",
+      "math": "Total COGS ÷ Net Sales",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Gross Profit per Unit",
+      "dax": "DIVIDE(\n\t\t\t    [Gross Profit],\n\t\t\t    [Total Units Sold],\n\t\t\t    0\n\t\t\t)",
+      "description": "Gross profit divided by total units sold.",
+      "math": "Gross Profit ÷ Total Units Sold",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Average COGS per Unit",
+      "dax": "DIVIDE(\n\t\t\t    [Total COGS],\n\t\t\t    [Total Units Sold],\n\t\t\t    0\n\t\t\t)",
+      "description": "Cost of goods sold divided by total units sold.",
+      "math": "Total COGS ÷ Total Units Sold",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Return Sales Value",
+      "dax": "ABS(\n\t\t\t    CALCULATE(\n\t\t\t        SUM(Sales[Sales Amount]),\n\t\t\t        Sales[Is Return] = 1\n\t\t\t    )\n\t\t\t)",
+      "description": "Absolute value of sales amount on rows flagged as returns.",
+      "math": "|Σ Sales Amount where Is Return = 1|",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Return Units",
+      "dax": "ABS(\n\t\t\t    CALCULATE(\n\t\t\t        SUM(Sales[Qty Sold]),\n\t\t\t        Sales[Is Return] = 1\n\t\t\t    )\n\t\t\t)",
+      "description": "Absolute value of quantity on rows flagged as returns.",
+      "math": "|Σ Qty Sold where Is Return = 1|",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Return Value % of Sales",
+      "dax": "DIVIDE(\n\t\t\t    [Return Sales Value],\n\t\t\t    [Net Sales],\n\t\t\t    0\n\t\t\t)",
+      "description": "Return sales value divided by net sales.",
+      "math": "Return Sales Value ÷ Net Sales",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Return Units % of Units Sold",
+      "dax": "DIVIDE(\n\t\t\t    [Return Units],\n\t\t\t    [Total Units Sold],\n\t\t\t    0\n\t\t\t)",
+      "description": "Returned units divided by total units sold.",
+      "math": "Return Units ÷ Total Units Sold",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Average Sales Record Value",
+      "dax": "AVERAGE(Sales[Sales Amount])",
+      "description": "Arithmetic mean of Sales Amount at the sales-row level.",
+      "math": "Mean(Sales Amount)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Median Sales Record Value",
+      "dax": "MEDIAN(Sales[Sales Amount])",
+      "description": "Median Sales Amount across sales rows.",
+      "math": "Median(Sales Amount)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales Amount Standard Deviation",
+      "dax": "STDEV.S(Sales[Sales Amount])",
+      "description": "Sample standard deviation of Sales Amount, describing dispersion around the mean.",
+      "math": "Sample SD(Sales Amount)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales Amount Variance",
+      "dax": "VAR.S(Sales[Sales Amount])",
+      "description": "Sample variance of Sales Amount, the squared measure of dispersion.",
+      "math": "Sample Var(Sales Amount)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Minimum Sales Record",
+      "dax": "MIN(Sales[Sales Amount])",
+      "description": "Smallest Sales Amount value in the current context.",
+      "math": "min(Sales Amount)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Maximum Sales Record",
+      "dax": "MAX(Sales[Sales Amount])",
+      "description": "Largest Sales Amount value in the current context.",
+      "math": "max(Sales Amount)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales 25th Percentile",
+      "dax": "PERCENTILEX.INC(\n\t\t\t    Sales,\n\t\t\t    Sales[Sales Amount],\n\t\t\t    0.25\n\t\t\t)",
+      "description": "Sales Amount value at the inclusive 25th percentile.",
+      "math": "PERCENTILE.INC(Sales Amount, 0.25)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales 75th Percentile",
+      "dax": "PERCENTILEX.INC(\n\t\t\t    Sales,\n\t\t\t    Sales[Sales Amount],\n\t\t\t    0.75\n\t\t\t)",
+      "description": "Sales Amount value at the inclusive 75th percentile.",
+      "math": "PERCENTILE.INC(Sales Amount, 0.75)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales 90th Percentile",
+      "dax": "PERCENTILEX.INC(\n\t\t\t    Sales,\n\t\t\t    Sales[Sales Amount],\n\t\t\t    0.90\n\t\t\t)",
+      "description": "Sales Amount value at the inclusive 90th percentile.",
+      "math": "PERCENTILE.INC(Sales Amount, 0.90)",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales Record Z-Score",
+      "dax": "VAR AverageValue =\n\t\t\t    CALCULATE(\n\t\t\t        [Average Sales Record Value],\n\t\t\t        REMOVEFILTERS(Sales)\n\t\t\t    )\n\t\t\t\n\t\t\tVAR StandardDeviation =\n\t\t\t    CALCULATE(\n\t\t\t        [Sales Amount Standard Deviation],\n\t\t\t        REMOVEFILTERS(Sales)\n\t\t\t    )\n\t\t\t\n\t\t\tRETURN\n\t\t\t    DIVIDE(\n\t\t\t        SELECTEDVALUE(Sales[Sales Amount]) - AverageValue,\n\t\t\t        StandardDeviation,\n\t\t\t        0\n\t\t\t    )",
+      "description": "Standardised distance of the selected sales amount from the overall sales-row mean, measured in sample standard deviations.",
+      "math": "(Selected Sales Amount − overall mean) ÷ overall sample SD",
+      "hasFormula": true
+    },
+    {
+      "table": "Sales",
+      "name": "Sales Outlier Classification",
+      "dax": "VAR ZScore =\n\t\t\t    [Sales Record Z-Score]\n\t\t\t\n\t\t\tRETURN\n\t\t\t    SWITCH(\n\t\t\t        TRUE(),\n\t\t\t        ISBLANK(SELECTEDVALUE(Sales[Sales Amount])), BLANK(),\n\t\t\t        ABS(ZScore) >= 3, \"Extreme Outlier\",\n\t\t\t        ABS(ZScore) >= 2, \"Potential Outlier\",\n\t\t\t        \"Normal\"\n\t\t\t    )",
+      "description": "Classifies a selected sales amount as Normal, Potential Outlier or Extreme Outlier using absolute z-score thresholds of 2 and 3.",
+      "math": "|z| ≥ 3: Extreme; |z| ≥ 2: Potential; otherwise Normal",
+      "hasFormula": true
+    }
+  ],
+  "pages": [
+    {
+      "name": "Executive Overview",
+      "id": "a7aeebed3a3994d50e21",
+      "visualCount": 12,
+      "visuals": [
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Data: Net Sales"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Total Units Sold"
+          ],
+          "roles": [
+            "Data: Total Units Sold"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimStore.Store"
+          ],
+          "roles": [
+            "Values: Store"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Return Rate %"
+          ],
+          "roles": [
+            "Data: Return Rate %"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Gross Margin %"
+          ],
+          "roles": [
+            "Data: Gross Margin %"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimDate.Year"
+          ],
+          "roles": [
+            "Values: Year"
+          ]
+        },
+        {
+          "type": "lineChart",
+          "label": "Line  chart",
+          "fields": [
+            "DimDate.Year Month",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Year Month",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Gross Profit"
+          ],
+          "roles": [
+            "Data: Gross Profit"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Category",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Product Category",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimProduct.Product Category"
+          ],
+          "roles": [
+            "Values: Product Category"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimStore.Store",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Store",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Total Transactions"
+          ],
+          "roles": [
+            "Data: Total Transactions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Product Analytics",
+      "id": "86b06c93d50beb778724",
+      "visualCount": 6,
+      "visuals": [
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Display Name",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Product Display Name",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimProduct.Product Display Name",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Product Display Name",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimProduct.Product ABC Class",
+            "DimProduct.Product ABC Classification",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Product ABC Class",
+            "Tooltips: Product ABC Classification",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimProduct.Product Category"
+          ],
+          "roles": [
+            "Values: Product Category"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimProduct.Product Display Name",
+            "Sales.Total Units Sold"
+          ],
+          "roles": [
+            "Category: Product Display Name",
+            "Y: Total Units Sold"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Display Name",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Product Display Name",
+            "Y: Net Sales"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Store Performance",
+      "id": "c26c3fa0ea8ad3d7b2c0",
+      "visualCount": 6,
+      "visuals": [
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "DimStore.Total Stores"
+          ],
+          "roles": [
+            "Data: Total Stores"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "DimStore.Average Sales per Store"
+          ],
+          "roles": [
+            "Data: Average Sales per Store"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimStore.Store",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Store",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimStore.Store",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Store",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimStore.Store",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Store",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimStore.Store"
+          ],
+          "roles": [
+            "Values: Store"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Supplier Performance",
+      "id": "190091e9368853cc0500",
+      "visualCount": 6,
+      "visuals": [
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimSupplier.Supplier"
+          ],
+          "roles": [
+            "Values: Supplier"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimSupplier.Supplier",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Supplier",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "DimSupplier.Total Suppliers"
+          ],
+          "roles": [
+            "Data: Total Suppliers"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "DimSupplier.Average Sales per Supplier"
+          ],
+          "roles": [
+            "Data: Average Sales per Supplier"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimSupplier.Supplier",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Supplier",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimSupplier.Supplier",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Supplier",
+            "Y: Net Sales"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profitability Analytics",
+      "id": "162556c281d49c05bd76",
+      "visualCount": 7,
+      "visuals": [
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimProduct.Product Category"
+          ],
+          "roles": [
+            "Values: Product Category"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimProduct.Product Category",
+            "Sales.Gross Margin %"
+          ],
+          "roles": [
+            "Category: Product Category",
+            "Y: Gross Margin %"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Category",
+            "Sales.Gross Profit"
+          ],
+          "roles": [
+            "Category: Product Category",
+            "Y: Gross Profit"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Gross Margin %"
+          ],
+          "roles": [
+            "Data: Gross Margin %"
+          ]
+        },
+        {
+          "type": "lineChart",
+          "label": "Line  chart",
+          "fields": [
+            "DimDate.Year Month",
+            "Sales.Gross Profit"
+          ],
+          "roles": [
+            "Category: Year Month",
+            "Y: Gross Profit"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimStore.Store",
+            "Sales.Gross Profit"
+          ],
+          "roles": [
+            "Category: Store",
+            "Y: Gross Profit"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Gross Profit"
+          ],
+          "roles": [
+            "Data: Gross Profit"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Returns Analysis",
+      "id": "e348e5d5b7809e7cb5b8",
+      "visualCount": 8,
+      "visuals": [
+        {
+          "type": "lineChart",
+          "label": "Line  chart",
+          "fields": [
+            "DimDate.Year Month",
+            "Sales.Return Transactions"
+          ],
+          "roles": [
+            "Category: Year Month",
+            "Y: Return Transactions"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "DimProduct.Product Category",
+            "Sales.Return Sales Value"
+          ],
+          "roles": [
+            "Category: Product Category",
+            "Y: Return Sales Value"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Return Transactions"
+          ],
+          "roles": [
+            "Data: Return Transactions"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Category",
+            "Sales.Return Transactions"
+          ],
+          "roles": [
+            "Category: Product Category",
+            "Y: Return Transactions"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Return Rate %"
+          ],
+          "roles": [
+            "Data: Return Rate %"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Return Sales Value"
+          ],
+          "roles": [
+            "Data: Return Sales Value"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimProduct.Product Category"
+          ],
+          "roles": [
+            "Values: Product Category"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Display Name",
+            "Sales.Return Transactions"
+          ],
+          "roles": [
+            "Category: Product Display Name",
+            "Y: Return Transactions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inventory Analytics",
+      "id": "9cf36550d6eab8da93e5",
+      "visualCount": 10,
+      "visuals": [
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Inventory.Current Stock Quantity"
+          ],
+          "roles": [
+            "Data: Current Stock Quantity"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Category",
+            "Inventory.Current Stock Selling Value"
+          ],
+          "roles": [
+            "Category: Product Category",
+            "Y: Current Stock Selling Value"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Inventory.Current Stock Cost Value"
+          ],
+          "roles": [
+            "Data: Current Stock Cost Value"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimStore.Store",
+            "Inventory.Current Stock Quantity"
+          ],
+          "roles": [
+            "Category: Store",
+            "Y: Current Stock Quantity"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimStore.Store"
+          ],
+          "roles": [
+            "Values: Store"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Inventory.Current Stock Selling Value"
+          ],
+          "roles": [
+            "Data: Current Stock Selling Value"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimProduct.Product Category"
+          ],
+          "roles": [
+            "Values: Product Category"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Inventory.Current Inventory Records"
+          ],
+          "roles": [
+            "Data: Current Inventory Records"
+          ]
+        },
+        {
+          "type": "clusteredBarChart",
+          "label": "Clustered Bar chart",
+          "fields": [
+            "DimProduct.Product Display Name",
+            "Inventory.Current Stock Quantity"
+          ],
+          "roles": [
+            "Category: Product Display Name",
+            "Y: Current Stock Quantity"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Inventory.Current Negative Stock Records"
+          ],
+          "roles": [
+            "Data: Current Negative Stock Records"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Statistical Analysis",
+      "id": "dae52bb2e8299599806d",
+      "visualCount": 10,
+      "visuals": [
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Maximum Sales Record"
+          ],
+          "roles": [
+            "Data: Maximum Sales Record"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Sales 75th Percentile"
+          ],
+          "roles": [
+            "Data: Sales 75th Percentile"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Sales Amount Variance"
+          ],
+          "roles": [
+            "Data: Sales Amount Variance"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Sales 90th Percentile"
+          ],
+          "roles": [
+            "Data: Sales 90th Percentile"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Minimum Sales Record"
+          ],
+          "roles": [
+            "Data: Minimum Sales Record"
+          ]
+        },
+        {
+          "type": "clusteredColumnChart",
+          "label": "Clustered Column chart",
+          "fields": [
+            "Sales.Sales Amount (bins)",
+            "Sales.Sales Amount"
+          ],
+          "roles": [
+            "Category: Sales Amount (bins)",
+            "Y: Sum of Sales Amount"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Sales 25th Percentile"
+          ],
+          "roles": [
+            "Data: Sales 25th Percentile"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Median Sales Record Value"
+          ],
+          "roles": [
+            "Data: Median Sales Record Value"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Average Sales Record Value"
+          ],
+          "roles": [
+            "Data: Average Sales Record Value"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Sales Amount Standard Deviation"
+          ],
+          "roles": [
+            "Data: Sales Amount Standard Deviation"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sales Forecasting",
+      "id": "63a58fce37806507b2b4",
+      "visualCount": 6,
+      "visuals": [
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Sales Previous Year"
+          ],
+          "roles": [
+            "Data: Sales Previous Year"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Sales YTD"
+          ],
+          "roles": [
+            "Data: Sales YTD"
+          ]
+        },
+        {
+          "type": "slicer",
+          "label": "Slicer",
+          "fields": [
+            "DimDate.Year"
+          ],
+          "roles": [
+            "Values: Year"
+          ]
+        },
+        {
+          "type": "lineChart",
+          "label": "Line  chart",
+          "fields": [
+            "DimDate.Date",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Date",
+            "Y: Net Sales"
+          ]
+        },
+        {
+          "type": "cardVisual",
+          "label": "Card",
+          "fields": [
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Data: Net Sales"
+          ]
+        },
+        {
+          "type": "lineChart",
+          "label": "Line  chart",
+          "fields": [
+            "DimDate.Year Month",
+            "Sales.Net Sales"
+          ],
+          "roles": [
+            "Category: Year Month",
+            "Y: Net Sales"
+          ]
+        }
+      ]
+    }
+  ],
+  "reportWalkthroughs": [
+    {
+      "name": "Executive Overview",
+      "file": "executive-overview.html",
+      "number": 1,
+      "visualCount": 12
+    },
+    {
+      "name": "Product Analytics",
+      "file": "product-analytics.html",
+      "number": 2,
+      "visualCount": 6
+    },
+    {
+      "name": "Store Performance",
+      "file": "store-performance.html",
+      "number": 3,
+      "visualCount": 6
+    },
+    {
+      "name": "Supplier Performance",
+      "file": "supplier-performance.html",
+      "number": 4,
+      "visualCount": 6
+    },
+    {
+      "name": "Profitability Analytics",
+      "file": "profitability-analytics.html",
+      "number": 5,
+      "visualCount": 7
+    },
+    {
+      "name": "Returns Analysis",
+      "file": "returns-analysis.html",
+      "number": 6,
+      "visualCount": 8
+    },
+    {
+      "name": "Inventory Analytics",
+      "file": "inventory-analytics.html",
+      "number": 7,
+      "visualCount": 10
+    },
+    {
+      "name": "Statistical Analysis",
+      "file": "statistical-analysis.html",
+      "number": 8,
+      "visualCount": 10
+    },
+    {
+      "name": "Sales Forecasting",
+      "file": "sales-forecasting.html",
+      "number": 9,
+      "visualCount": 6
+    }
+  ]
+}
